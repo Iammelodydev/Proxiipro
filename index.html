@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProxiiPro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0a; }
+
+    /* PAGE ROUTING */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* NAV */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 200;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { height: 90px; width: auto; object-fit: contain; margin: -16px 0; }
+    .logo-fallback { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .logo-fallback span { color: #1D9E75; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 14px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
+    .btn-green { background: #1D9E75; border: none; color: #fff; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-green:hover { background: #179966; }
+    .hamburger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 20px; line-height: 1; }
+    .mobile-menu { display: none; flex-direction: column; gap: 0; background: #111; position: sticky; top: 64px; z-index: 199; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 15px; color: rgba(255,255,255,0.7); text-decoration: none; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
+    .mobile-menu a:hover { color: #fff; }
+    .mobile-menu-btns { display: flex; gap: 10px; padding: 16px 24px; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 580px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 24px 80px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400&q=80'); background-size: cover; background-position: center; filter: brightness(0.32); z-index: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; max-width: 660px; width: 100%; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(29,158,117,0.18); border: 1px solid rgba(29,158,117,0.45); color: #5DCAA5; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 24px; margin-bottom: 28px; }
+    .hero h1 { font-size: 52px; font-weight: 800; color: #fff; line-height: 1.08; letter-spacing: -1.8px; margin-bottom: 18px; }
+    .hero h1 em { color: #1D9E75; font-style: normal; }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 42px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .search-bar { display: flex; align-items: center; background: #fff; border-radius: 14px; overflow: hidden; padding: 7px 7px 7px 20px; max-width: 580px; width: 100%; margin: 0 auto 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .search-bar i { font-size: 18px; color: #999; margin-right: 12px; flex-shrink: 0; }
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 15px; color: #111; background: transparent; font-family: 'Inter', sans-serif; min-width: 0; }
+    .search-bar input::placeholder { color: #bbb; }
+    .search-divider { width: 1px; height: 24px; background: #e5e5e5; margin: 0 4px 0 8px; flex-shrink: 0; }
+    .search-bar select { border: none; outline: none; font-size: 14px; color: #555; padding: 0 12px; background: transparent; cursor: pointer; font-family: 'Inter', sans-serif; flex-shrink: 0; }
+    .search-bar button { background: #1D9E75; color: #fff; border: none; border-radius: 10px; padding: 11px 24px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: 'Inter', sans-serif; flex-shrink: 0; }
+    .search-bar button:hover { background: #179966; }
+    .location-hint { font-size: 13px; color: rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .location-hint i { color: #1D9E75; font-size: 14px; }
+    .hero-stats { display: flex; justify-content: center; padding-top: 40px; margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+    .hero-stat { padding: 0 40px; border-right: 1px solid rgba(255,255,255,0.1); text-align: center; }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat strong { display: block; font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .hero-stat span { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    /* CATEGORIES */
+    .cats-section { padding: 72px 48px; background: #0d0d0d; }
+    .section-eyebrow { font-size: 11px; font-weight: 700; color: #1D9E75; text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 10px; text-align: center; }
+    .section-title { font-size: 30px; font-weight: 800; color: #fff; text-align: center; margin-bottom: 36px; letter-spacing: -0.5px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .cat-card { position: relative; border-radius: 16px; overflow: hidden; min-height: 200px; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; border: 1px solid rgba(255,255,255,0.06); transition: transform 0.2s, border-color 0.2s; }
+    .cat-card:hover { transform: translateY(-3px); border-color: rgba(29,158,117,0.35); }
+    .cat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.38); transition: filter 0.3s; }
+    .cat-card:hover .cat-bg { filter: brightness(0.5); }
+    .cat-content { position: relative; z-index: 2; }
+    .cat-icon-wrap { width: 42px; height: 42px; background: rgba(29,158,117,0.2); border: 1px solid rgba(29,158,117,0.4); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .cat-icon-wrap i { font-size: 20px; color: #5DCAA5; }
+    .cat-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .cat-card p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .cat-arrow { margin-top: 10px; font-size: 12px; color: #1D9E75; display: flex; align-items: center; gap: 4px; }
+
+    /* FEATURED PROVIDERS */
+    .providers-section { padding: 72px 48px; background: #111; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .see-all { font-size: 14px; color: #1D9E75; cursor: pointer; display: flex; align-items: center; gap: 5px; text-decoration: none; }
+    .see-all:hover { gap: 8px; }
+    .provider-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1100px; margin: 0 auto; }
+    .pcard { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.2s; }
+    .pcard:hover { border-color: rgba(29,158,117,0.4); transform: translateY(-2px); }
+    .pcard-img { height: 145px; position: relative; overflow: hidden; }
+    .pcard-img-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.55); }
+    .pcard-category { position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+    .pcard-body { padding: 18px; }
+    .pcard-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.08); }
+    .pcard-meta h4 { font-size: 15px; font-weight: 700; color: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .pcard-meta p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .verified-badge { display: inline-flex; align-items: center; gap: 3px; background: rgba(29,158,117,0.15); color: #5DCAA5; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(29,158,117,0.3); }
+    .pcard-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .pcard-rating i { color: #EF9F27; font-size: 14px; }
+    .pcard-rating strong { color: #fff; font-size: 14px; font-weight: 700; }
+    .pcard-rating span { color: rgba(255,255,255,0.35); font-size: 12px; }
+    .pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .ptag { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.55); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); }
+    .pcard-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; }
+    .pcard-price { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .pcard-price strong { color: #fff; font-size: 15px; font-weight: 700; }
+    .contact-btn { background: #1D9E75; border: none; color: #fff; border-radius: 9px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; }
+    .contact-btn:hover { background: #179966; }
+
+    /* TRUST BAR */
+    .trust-bar { background: #0d0d0d; padding: 36px 48px; display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 14px; }
+    .trust-item i { font-size: 24px; color: #1D9E75; flex-shrink: 0; }
+    .trust-item strong { display: block; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .trust-item p { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+    /* FOOTER */
+    footer { background: #080808; padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* RESULTS PAGE */
+    .results-hero { position: relative; padding: 52px 48px 40px; background: #0d0d0d; }
+    .results-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400&q=80'); background-size: cover; background-position: center top; filter: brightness(0.12); z-index: 0; }
+    .results-hero-content { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.5); font-size: 13px; cursor: pointer; margin-bottom: 20px; text-decoration: none; transition: color 0.2s; }
+    .back-btn:hover { color: #fff; }
+    .results-hero h1 { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.8px; margin-bottom: 24px; }
+    .results-hero h1 span { color: #1D9E75; }
+    .results-search-bar { display: flex; align-items: center; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; padding: 6px 6px 6px 18px; max-width: 640px; }
+    .results-search-bar i { font-size: 17px; color: #666; margin-right: 10px; flex-shrink: 0; }
+    .results-search-bar input { flex: 1; border: none; outline: none; font-size: 14px; color: #fff; background: transparent; font-family: 'Inter', sans-serif; min-width: 0; }
+    .results-search-bar input::placeholder { color: #555; }
+    .results-search-bar select { border: none; outline: none; font-size: 13px; color: #aaa; padding: 0 12px; background: transparent; cursor: pointer; font-family: 'Inter', sans-serif; border-left: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
+    .results-search-bar button { background: #1D9E75; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: 'Inter', sans-serif; flex-shrink: 0; }
+    .results-body { display: flex; max-width: 1300px; margin: 0 auto; padding: 0 48px; background: #0a0a0a; min-height: 80vh; }
+    .filters-sidebar { width: 260px; flex-shrink: 0; padding: 32px 24px 32px 0; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-chip { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); background: #111; cursor: pointer; transition: border-color 0.2s; }
+    .filter-chip:hover { border-color: rgba(29,158,117,0.4); }
+    .filter-chip.active { border-color: #1D9E75; background: rgba(29,158,117,0.1); }
+    .filter-chip span { font-size: 13px; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 8px; }
+    .filter-chip.active span { color: #fff; }
+    .filter-chip small { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .filter-chip.active small { color: #5DCAA5; }
+    .filter-chip i { font-size: 16px; color: #5DCAA5; }
+    .price-range input[type=range] { width: 100%; accent-color: #1D9E75; margin: 10px 0; }
+    .price-labels { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
+    .rating-stars { display: flex; flex-direction: column; gap: 8px; }
+    .star-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .star-row i { color: #EF9F27; font-size: 14px; }
+    .star-row span { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .results-list { flex: 1; padding: 32px 0 32px 32px; }
+    .results-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .results-count { font-size: 14px; color: rgba(255,255,255,0.5); }
+    .results-count strong { color: #fff; }
+    .sort-select { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; }
+    .active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .active-filter-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(29,158,117,0.15); border: 1px solid rgba(29,158,117,0.3); color: #5DCAA5; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px; cursor: pointer; }
+    .result-cards { display: flex; flex-direction: column; gap: 16px; }
+    .rcard { display: flex; background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+    .rcard:hover { border-color: rgba(29,158,117,0.35); transform: translateX(2px); }
+    .rcard-img { width: 180px; flex-shrink: 0; position: relative; overflow: hidden; }
+    .rcard-img-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.6); }
+    .rcard-img-cat { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; z-index: 2; }
+    .rcard-body { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .rcard-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
+    .rcard-info h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rcard-info p { font-size: 13px; color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 5px; }
+    .rcard-price-block { text-align: right; flex-shrink: 0; }
+    .rcard-price-block strong { display: block; font-size: 18px; font-weight: 800; color: #fff; }
+    .rcard-price-block span { font-size: 11px; color: rgba(255,255,255,0.35); }
+    .rcard-mid { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .rcard-rating { display: flex; align-items: center; gap: 5px; }
+    .rcard-rating i { color: #EF9F27; font-size: 13px; }
+    .rcard-rating strong { color: #fff; font-size: 13px; }
+    .rcard-rating span { color: rgba(255,255,255,0.35); font-size: 12px; }
+    .rcard-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .rcard-jobs { font-size: 12px; color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 5px; }
+    .rcard-jobs i { font-size: 13px; color: #1D9E75; }
+    .rcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .rcard-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; flex-wrap: wrap; gap: 10px; }
+    .rcard-avail { font-size: 12px; color: #5DCAA5; display: flex; align-items: center; gap: 5px; }
+    .rcard-btns { display: flex; gap: 8px; }
+    .btn-outline-sm { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-outline-sm:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .btn-green-sm { background: #1D9E75; border: none; color: #fff; border-radius: 8px; padding: 7px 16px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 5px; }
+    .btn-green-sm:hover { background: #179966; }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 36px; }
+    .pg-btn { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: rgba(255,255,255,0.5); font-family: 'Inter', sans-serif; }
+    .pg-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+    .pg-btn.active { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+
+    /* PROFILE PAGE */
+    .profile-hero { position: relative; min-height: 340px; display: flex; align-items: flex-end; padding: 0 48px 40px; }
+    .profile-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1400&q=80'); background-size: cover; background-position: center; filter: brightness(0.25); z-index: 0; }
+    .profile-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 100%); z-index: 1; }
+    .profile-hero-content { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 28px; width: 100%; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+    .profile-avatar-lg { width: 96px; height: 96px; border-radius: 50%; background: #0C447C; color: #B5D4F4; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.15); }
+    .profile-hero-info { flex: 1; min-width: 200px; }
+    .profile-hero-info h1 { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.8px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .profile-hero-info p { font-size: 14px; color: rgba(255,255,255,0.55); display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .profile-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pbadge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
+    .pbadge-green { background: rgba(29,158,117,0.2); border: 1px solid rgba(29,158,117,0.4); color: #5DCAA5; }
+    .pbadge-white { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); }
+    .profile-hero-rating { text-align: right; flex-shrink: 0; }
+    .profile-hero-rating strong { display: block; font-size: 42px; font-weight: 800; color: #fff; line-height: 1; }
+    .profile-hero-rating .stars { display: flex; gap: 3px; justify-content: flex-end; margin: 4px 0; }
+    .profile-hero-rating .stars i { color: #EF9F27; font-size: 16px; }
+    .profile-hero-rating span { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .profile-stats { background: #111; padding: 0 48px; }
+    .profile-stats-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; }
+    .pstat { padding: 22px 36px; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); flex: 1; }
+    .pstat:first-child { padding-left: 0; }
+    .pstat:last-child { border-right: none; }
+    .pstat strong { display: block; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .pstat span { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .profile-body { max-width: 1100px; margin: 0 auto; padding: 40px 48px; display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
+    .profile-main { display: flex; flex-direction: column; gap: 32px; }
+    .profile-section { background: #141414; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; }
+    .profile-section h2 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .profile-section h2 i { font-size: 18px; color: #1D9E75; }
+    .profile-bio { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 18px; }
+    .profile-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.25); color: #5DCAA5; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .price-card { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 20px; text-align: center; transition: border-color 0.2s; }
+    .price-card:hover { border-color: rgba(29,158,117,0.4); }
+    .price-card.featured { border-color: #1D9E75; background: rgba(29,158,117,0.07); }
+    .price-card-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .price-card.featured .price-card-label { color: #1D9E75; }
+    .price-card-amount { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .price-card-unit { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .price-card-features { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 18px; }
+    .price-card-features li { font-size: 12px; color: rgba(255,255,255,0.55); display: flex; align-items: center; gap: 7px; list-style: none; }
+    .price-card-features li i { color: #1D9E75; font-size: 13px; flex-shrink: 0; }
+    .price-card-btn { width: 100%; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+    .price-card-btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+    .price-card-btn-outline:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .price-card-btn-green { background: #1D9E75; border: none; color: #fff; }
+    .price-card-btn-green:hover { background: #179966; }
+    .reviews-list { display: flex; flex-direction: column; gap: 18px; }
+    .review-card { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 18px; }
+    .review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .reviewer { display: flex; align-items: center; gap: 10px; }
+    .reviewer-av { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .reviewer-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .reviewer-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .review-stars { display: flex; gap: 2px; }
+    .review-stars i { color: #EF9F27; font-size: 13px; }
+    .review-text { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    .review-service-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+    .review-service-tag i { font-size: 12px; color: #1D9E75; }
+    .profile-sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .contact-card { background: #141414; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; position: sticky; top: 80px; }
+    .contact-card h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .contact-card > p { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
+    .contact-field { margin-bottom: 12px; }
+    .contact-field label { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .contact-field input, .contact-field textarea, .contact-field select { width: 100%; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; padding: 11px 14px; font-size: 13px; color: #fff; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; resize: none; }
+    .contact-field input:focus, .contact-field textarea:focus, .contact-field select:focus { border-color: rgba(29,158,117,0.5); }
+    .contact-field input::placeholder, .contact-field textarea::placeholder { color: #444; }
+    .contact-field select option { background: #1a1a1a; }
+    .btn-whatsapp { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #25D366; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .btn-whatsapp:hover { background: #20bc5a; }
+    .btn-enquire { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #1D9E75; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-enquire:hover { background: #179966; }
+    .contact-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+    .contact-divider span { font-size: 11px; color: rgba(255,255,255,0.2); white-space: nowrap; }
+    .contact-divider::before, .contact-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+    .contact-phone { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1a1a1a; border-radius: 9px; border: 1px solid rgba(255,255,255,0.07); }
+    .contact-phone i { font-size: 18px; color: #1D9E75; }
+    .contact-phone span { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .contact-phone strong { display: block; font-size: 14px; color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav { padding: 0 20px; }
+      .nav-links, .nav-right { display: none; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 15px; }
+      .hero-stat { padding: 0 20px; }
+      .cats-section, .providers-section { padding: 48px 20px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .provider-grid { grid-template-columns: 1fr; }
+      .trust-bar { padding: 28px 20px; gap: 28px; flex-direction: column; align-items: flex-start; }
+      footer { padding: 24px 20px; }
+      .results-hero { padding: 32px 20px 28px; }
+      .results-body { padding: 0 20px; flex-direction: column; }
+      .filters-sidebar { width: 100%; padding: 24px 0; }
+      .filter-options { flex-direction: row; flex-wrap: wrap; }
+      .results-list { padding: 24px 0; }
+      .rcard { flex-direction: column; }
+      .rcard-img { width: 100%; height: 140px; }
+      .profile-hero { padding: 0 20px 32px; min-height: 280px; }
+      .profile-hero-rating { display: none; }
+      .profile-stats { padding: 0 20px; }
+      .pstat { padding: 16px 12px; }
+      .profile-body { grid-template-columns: 1fr; padding: 24px 20px; }
+      .contact-card { position: static; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .hero { padding: 80px 16px 60px; }
+      .hero h1 { font-size: 28px; }
+      .hero-stat { border-right: none; }
+      .search-bar { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+      .search-bar input { min-width: 100%; }
+      .search-divider { display: none; }
+      .search-bar button { width: 100%; justify-content: center; }
+      .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .rcard-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <img src="Proxi-removebg-preview.png" alt="ProxiiPro" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <!-- <span class="logo-fallback" style="display:none;">Proxii<span>Pro</span></span> -->
+    </a>
+    <div class="nav-links">
+      <a onclick="showPage('home')">Browse</a>
+      <a href="#">How it works</a>
+      <a href="#">For providers</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost">Sign in</button>
+      <button class="btn-green">Join free</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="ti ti-menu-2"></i></button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a onclick="showPage('home'); toggleMenu()">Browse</a>
+    <a href="#">How it works</a>
+    <a href="#">For providers</a>
+    <div class="mobile-menu-btns">
+      <button class="btn-ghost" style="flex:1;">Sign in</button>
+      <button class="btn-green" style="flex:1;">Join free</button>
+    </div>
+  </div>
+
+  <!-- ═══════ HOME PAGE ═══════ -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <!-- <div class="hero-badge"><i class="ti ti-map-pin"></i> Trusted pros in your neighbourhood</div> -->
+        <h1>Find skilled <em>local experts</em>,<br>verified &amp; ready</h1>
+        <p>Electricians, plumbers, tailors, tutors and so on. ProxiiPro connects you to vetted professionals near you, fast.</p>
+        <div class="search-bar">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="What service do you need?" id="heroSearch" />
+          <div class="search-divider"></div>
+          <select>
+            <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option>
+            <option>Benin City</option><option>Ibadan</option><option>Kano</option>
+          </select>
+          <button onclick="goToResults()">Search</button>
+        </div>
+        <p class="location-hint"><i class="ti ti-current-location"></i> Detecting your location automatically</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>2,400+</strong><span>Verified providers</span></div>
+          <div class="hero-stat"><strong>18k+</strong><span>Jobs completed</span></div>
+          <div class="hero-stat"><strong>4.8 ★</strong><span>Average rating</span></div>
+          <div class="hero-stat"><strong>12 cities</strong><span>And growing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cats-section">
+      <p class="section-eyebrow">Browse by category</p>
+      <h2 class="section-title">What are you looking for?</h2>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="goToResults('Electricians')">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-bolt"></i></div><h3>Electricians</h3><p>Wiring, repairs, installation &amp; safety</p><p class="cat-arrow">340 providers <i class="ti ti-arrow-right"></i></p></div>
+        </div>
+        <div class="cat-card" onclick="goToResults('Plumbers')">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-droplet"></i></div><h3>Plumbers</h3><p>Pipes, leaks, drainage &amp; bathroom fits</p><p class="cat-arrow">280 providers <i class="ti ti-arrow-right"></i></p></div>
+        </div>
+        <div class="cat-card" onclick="goToResults('Tailors')">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-scissors"></i></div><h3>Tailors</h3><p>Custom sewing, alterations &amp; fabric work</p><p class="cat-arrow">195 providers <i class="ti ti-arrow-right"></i></p></div>
+        </div>
+        <div class="cat-card" onclick="goToResults('Tutors')">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-book-2"></i></div><h3>Tutors</h3><p>Academic, skills &amp; professional coaching</p><p class="cat-arrow">410 providers <i class="ti ti-arrow-right"></i></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="providers-section">
+      <div class="section-head">
+        <div><p class="section-eyebrow" style="text-align:left;margin-bottom:6px;">Top rated this week</p><h2 class="section-title" style="text-align:left;margin-bottom:0;">Featured providers</h2></div>
+        <a class="see-all" onclick="goToResults()">See all providers <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="provider-grid">
+        <div class="pcard">
+          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80');"></div><span class="pcard-category">Electrician</span></div>
+          <div class="pcard-body">
+            <div class="pcard-top"><div class="avatar" style="background:#0C447C;color:#B5D4F4;">AO</div><div class="pcard-meta"><h4>Adewale Okonkwo <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Lagos Island</p></div></div>
+            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>4.9</strong><span>(127 reviews)</span></div>
+            <div class="pcard-tags"><span class="ptag">Wiring</span><span class="ptag">Generator repair</span><span class="ptag">Inverter</span></div>
+            <div class="pcard-foot"><p class="pcard-price">From <strong>₦8,000</strong>/visit</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80');"></div><span class="pcard-category">Tailor</span></div>
+          <div class="pcard-body">
+            <div class="pcard-top"><div class="avatar" style="background:#72243E;color:#F4C0D1;">FU</div><div class="pcard-meta"><h4>Fatima Usman <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Surulere, Lagos</p></div></div>
+            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>4.8</strong><span>(89 reviews)</span></div>
+            <div class="pcard-tags"><span class="ptag">Aso-oke</span><span class="ptag">Alterations</span><span class="ptag">Agbada</span></div>
+            <div class="pcard-foot"><p class="pcard-price">From <strong>₦5,500</strong>/item</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80');"></div><span class="pcard-category">Tutor</span></div>
+          <div class="pcard-body">
+            <div class="pcard-top"><div class="avatar" style="background:#085041;color:#9FE1CB;">CE</div><div class="pcard-meta"><h4>Chidi Eze <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Yaba, Lagos</p></div></div>
+            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>5.0</strong><span>(54 reviews)</span></div>
+            <div class="pcard-tags"><span class="ptag">WAEC prep</span><span class="ptag">JAMB</span><span class="ptag">University</span></div>
+            <div class="pcard-foot"><p class="pcard-price">From <strong>₦3,000</strong>/hr</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="trust-item"><i class="ti ti-shield-check"></i><div><strong>Background verified</strong><p>Every provider is screened</p></div></div>
+      <div class="trust-item"><i class="ti ti-star"></i><div><strong>Genuine reviews only</strong><p>From real customers</p></div></div>
+      <div class="trust-item"><i class="ti ti-headset"></i><div><strong>Support 7 days a week</strong><p>We're always here for you</p></div></div>
+      <div class="trust-item"><i class="ti ti-lock"></i><div><strong>Safe &amp; secure</strong><p>Your data is protected</p></div></div>
+    </div>
+    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+  </div>
+
+  <!-- ═══════ RESULTS PAGE ═══════ -->
+  <div id="page-results" class="page">
+    <div class="results-hero">
+      <div class="results-hero-bg"></div>
+      <div class="results-hero-content">
+        <a class="back-btn" onclick="showPage('home')"><i class="ti ti-arrow-left"></i> Back to home</a>
+        <h1>Results for <span id="resultsTitle">all services</span> in <span style="color:#fff;">Lagos</span></h1>
+        <div class="results-search-bar">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Refine your search..." id="resultsSearchInput" />
+          <select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Benin City</option></select>
+          <button>Update</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-body">
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <p class="filter-label">Category</p>
+          <div class="filter-options">
+            <div class="filter-chip active" onclick="toggleFilter(this)"><span><i class="ti ti-layout-grid"></i> All categories</span><small>1,225</small></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-bolt"></i> Electricians</span><small>340</small></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-droplet"></i> Plumbers</span><small>280</small></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-scissors"></i> Tailors</span><small>195</small></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-book-2"></i> Tutors</span><small>410</small></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <p class="filter-label">Price range</p>
+          <div class="price-range">
+            <input type="range" min="0" max="50000" value="30000" step="1000" oninput="document.getElementById('priceOut').textContent='₦'+Number(this.value).toLocaleString()" />
+            <div class="price-labels"><span>₦0</span><span id="priceOut">₦30,000</span></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <p class="filter-label">Minimum rating</p>
+          <div class="rating-stars">
+            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><span>5.0 only</span></div>
+            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><span>4.0 &amp; above</span></div>
+            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><span>3.0 &amp; above</span></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <p class="filter-label">Availability</p>
+          <div class="filter-options">
+            <div class="filter-chip" onclick="toggleFilter(this)"><span>Available today</span></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span>This week</span></div>
+            <div class="filter-chip" onclick="toggleFilter(this)"><span>Verified only</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="results-list">
+        <div class="results-topbar">
+          <p class="results-count"><strong>247</strong> providers found</p>
+          <select class="sort-select"><option>Sort: Top rated</option><option>Sort: Price low to high</option><option>Sort: Price high to low</option><option>Sort: Most reviews</option><option>Sort: Nearest first</option></select>
+        </div>
+        <div class="active-filters">
+          <span class="active-filter-tag">Lagos <i class="ti ti-x"></i></span>
+          <span class="active-filter-tag">Verified <i class="ti ti-x"></i></span>
+        </div>
+        <div class="result-cards">
+
+          <div class="rcard">
+            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80');"></div><span class="rcard-img-cat">Electrician</span></div>
+            <div class="rcard-body">
+              <div>
+                <div class="rcard-top"><div class="rcard-info"><h3>Adewale Okonkwo <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Lagos Island · 1.2km away</p></div><div class="rcard-price-block"><strong>₦8,000</strong><span>per visit</span></div></div>
+                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.9</strong><span>(127 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 312 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~20 min response</div></div>
+                <div class="rcard-tags"><span class="ptag">Wiring</span><span class="ptag">Generator repair</span><span class="ptag">Inverter install</span><span class="ptag">Solar setup</span></div>
+              </div>
+              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available today</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80');"></div><span class="rcard-img-cat">Tutor</span></div>
+            <div class="rcard-body">
+              <div>
+                <div class="rcard-top"><div class="rcard-info"><h3>Chidi Eze <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Yaba · 2.8km away</p></div><div class="rcard-price-block"><strong>₦3,000</strong><span>per hour</span></div></div>
+                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>5.0</strong><span>(54 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 98 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~10 min response</div></div>
+                <div class="rcard-tags"><span class="ptag">WAEC prep</span><span class="ptag">JAMB</span><span class="ptag">Maths</span><span class="ptag">Physics</span></div>
+              </div>
+              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available today</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&q=80');"></div><span class="rcard-img-cat">Tailor</span></div>
+            <div class="rcard-body">
+              <div>
+                <div class="rcard-top"><div class="rcard-info"><h3>Fatima Usman <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Surulere · 3.5km away</p></div><div class="rcard-price-block"><strong>₦5,500</strong><span>per item</span></div></div>
+                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.8</strong><span>(89 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 204 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~1 hr response</div></div>
+                <div class="rcard-tags"><span class="ptag">Aso-oke</span><span class="ptag">Agbada</span><span class="ptag">Alterations</span><span class="ptag">Wedding outfits</span></div>
+              </div>
+              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available this week</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80');"></div><span class="rcard-img-cat">Plumber</span></div>
+            <div class="rcard-body">
+              <div>
+                <div class="rcard-top"><div class="rcard-info"><h3>Emeka Nwosu</h3><p><i class="ti ti-map-pin"></i> Ikeja · 5.1km away</p></div><div class="rcard-price-block"><strong>₦6,000</strong><span>per visit</span></div></div>
+                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.6</strong><span>(43 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 87 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~45 min response</div></div>
+                <div class="rcard-tags"><span class="ptag">Pipe repair</span><span class="ptag">Drainage</span><span class="ptag">Bathroom fitting</span></div>
+              </div>
+              <div class="rcard-foot"><p class="rcard-avail" style="color:rgba(255,255,255,0.4);"><i class="ti ti-clock" style="color:rgba(255,255,255,0.4);"></i> Available tomorrow</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="pagination">
+          <button class="pg-btn"><i class="ti ti-chevron-left"></i></button>
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <span style="color:rgba(255,255,255,0.3);font-size:13px;">...</span>
+          <button class="pg-btn">12</button>
+          <button class="pg-btn"><i class="ti ti-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+  </div>
+
+  <!-- ═══════ PROFILE PAGE ═══════ -->
+  <div id="page-profile" class="page">
+    <div class="profile-hero">
+      <div class="profile-hero-bg"></div>
+      <div class="profile-hero-overlay"></div>
+      <div class="profile-hero-content">
+        <div class="profile-avatar-lg">AO</div>
+        <div class="profile-hero-info">
+          <h1>Adewale Okonkwo <span class="verified-badge" style="font-size:12px;padding:4px 10px;"><i class="ti ti-shield-check"></i> Verified</span></h1>
+          <p><i class="ti ti-bolt"></i> Master Electrician &nbsp;·&nbsp; <i class="ti ti-map-pin"></i> Lagos Island, Lagos</p>
+          <div class="profile-hero-badges">
+            <span class="pbadge pbadge-green"><i class="ti ti-trophy"></i> Top Rated 2026</span>
+            <span class="pbadge pbadge-white"><i class="ti ti-clock"></i> Responds fast</span>
+            <span class="pbadge pbadge-white"><i class="ti ti-repeat"></i> 85% repeat clients</span>
+          </div>
+        </div>
+        <div class="profile-hero-rating">
+          <strong>4.9</strong>
+          <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i></div>
+          <span>127 reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#0d0d0d;padding:16px 48px;">
+      <div style="max-width:1100px;margin:0 auto;">
+        <a class="back-btn" onclick="showPage('results')"><i class="ti ti-arrow-left"></i> Back to results</a>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="profile-stats-inner">
+        <div class="pstat"><strong>312</strong><span>Jobs completed</span></div>
+        <div class="pstat"><strong>~20 min</strong><span>Response time</span></div>
+        <div class="pstat"><strong>7 yrs</strong><span>Experience</span></div>
+        <div class="pstat"><strong>85%</strong><span>Repeat clients</span></div>
+        <div class="pstat"><strong>Lagos</strong><span>Service area</span></div>
+      </div>
+    </div>
+
+    <div style="background:#0a0a0a;">
+      <div class="profile-body">
+        <div class="profile-main">
+
+          <div class="profile-section">
+            <h2><i class="ti ti-user"></i> About</h2>
+            <p class="profile-bio">I'm a certified master electrician with over 7 years of hands-on experience in residential and commercial electrical work across Lagos. I specialise in complete home wiring, inverter and solar installations, generator repairs, and all forms of electrical fault-finding.</p>
+            <p class="profile-bio">I take safety seriously — every job I do is tested and signed off before I leave. I work clean, communicate clearly, and always show up on time. My clients keep coming back because the work is done right the first time.</p>
+            <div class="profile-skills">
+              <span class="skill-tag">Home wiring</span><span class="skill-tag">Generator repair</span><span class="skill-tag">Inverter installation</span>
+              <span class="skill-tag">Solar setup</span><span class="skill-tag">Electrical fault-finding</span><span class="skill-tag">Panel upgrade</span><span class="skill-tag">Security lighting</span>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2><i class="ti ti-tag"></i> Pricing &amp; Packages</h2>
+            <div class="pricing-grid">
+              <div class="price-card">
+                <p class="price-card-label">Basic</p><p class="price-card-amount">₦8,000</p><p class="price-card-unit">per visit</p>
+                <ul class="price-card-features"><li><i class="ti ti-check"></i>Fault diagnosis</li><li><i class="ti ti-check"></i>Minor repairs</li><li><i class="ti ti-check"></i>Up to 2 hours</li></ul>
+                <button class="price-card-btn price-card-btn-outline">Choose Basic</button>
+              </div>
+              <div class="price-card featured">
+                <p class="price-card-label">⭐ Popular</p><p class="price-card-amount">₦18,000</p><p class="price-card-unit">half day</p>
+                <ul class="price-card-features"><li><i class="ti ti-check"></i>Full wiring job</li><li><i class="ti ti-check"></i>Parts sourcing</li><li><i class="ti ti-check"></i>Up to 5 hours</li><li><i class="ti ti-check"></i>Safety test included</li></ul>
+                <button class="price-card-btn price-card-btn-green">Choose Standard</button>
+              </div>
+              <div class="price-card">
+                <p class="price-card-label">Premium</p><p class="price-card-amount">₦35,000</p><p class="price-card-unit">full day</p>
+                <ul class="price-card-features"><li><i class="ti ti-check"></i>Complete installation</li><li><i class="ti ti-check"></i>Inverter / solar</li><li><i class="ti ti-check"></i>Full-day coverage</li><li><i class="ti ti-check"></i>30-day warranty</li></ul>
+                <button class="price-card-btn price-card-btn-outline">Choose Premium</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2><i class="ti ti-star"></i> Reviews <span style="font-size:13px;color:rgba(255,255,255,0.35);font-weight:400;">(127)</span></h2>
+            <div class="reviews-list">
+              <div class="review-card">
+                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#1a3a5c;color:#7ab4e0;">TA</div><div><p class="reviewer-name">Tunde Adesanya</p><p class="reviewer-date">2 weeks ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
+                <p class="review-text">Adewale fixed our inverter issue in under an hour. He was professional, explained everything clearly, and his pricing was fair. Will definitely call him again.</p>
+                <p class="review-service-tag"><i class="ti ti-bolt"></i> Inverter repair</p>
+              </div>
+              <div class="review-card">
+                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#2d1a3a;color:#c49fe0;">NK</div><div><p class="reviewer-name">Ngozi Kalu</p><p class="reviewer-date">1 month ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
+                <p class="review-text">Absolutely brilliant. He rewired our entire flat and installed a solar system. Super clean job, no mess left behind. Neighbours have already asked for his number!</p>
+                <p class="review-service-tag"><i class="ti ti-bolt"></i> Full wiring + solar</p>
+              </div>
+              <div class="review-card">
+                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#1a3324;color:#7ae0a8;">BO</div><div><p class="reviewer-name">Biodun Olawale</p><p class="reviewer-date">2 months ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div></div>
+                <p class="review-text">Good work overall. Generator has been running smoothly since he fixed it. Took a bit longer than expected but the quality was there. Would recommend.</p>
+                <p class="review-service-tag"><i class="ti ti-bolt"></i> Generator repair</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="profile-sidebar">
+          <div class="contact-card">
+            <h3>Get in touch</h3>
+            <p>Send an enquiry or reach out directly</p>
+            <div class="contact-field"><label>Your name</label><input type="text" placeholder="e.g. Amaka Johnson" /></div>
+            <div class="contact-field"><label>Service needed</label><select><option>Home wiring</option><option>Generator repair</option><option>Inverter installation</option><option>Solar setup</option><option>Other</option></select></div>
+            <div class="contact-field"><label>Message</label><textarea rows="3" placeholder="Describe your job briefly..."></textarea></div>
+            <button class="btn-whatsapp"><i class="ti ti-brand-whatsapp" style="font-size:18px;"></i> Message on WhatsApp</button>
+            <button class="btn-enquire"><i class="ti ti-send"></i> Send Enquiry</button>
+            <div class="contact-divider"><span>or call directly</span></div>
+            <div class="contact-phone"><i class="ti ti-phone"></i><div><span>Phone number</span><strong>+234 801 234 5678</strong></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+  </div>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goToResults(category) {
+      const query = category || document.getElementById('heroSearch').value || 'all services';
+      document.getElementById('resultsTitle').textContent = query;
+      if (document.getElementById('resultsSearchInput')) {
+        document.getElementById('resultsSearchInput').value = query === 'all services' ? '' : query;
+      }
+      showPage('results');
+    }
+    function goToProfile() { showPage('profile'); }
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function toggleFilter(el) { el.classList.toggle('active'); }
+  </script>
+
+</body>
+</html>
