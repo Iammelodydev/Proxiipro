@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,19 +11,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: #0a0a0a; }
-
-    /* PAGE ROUTING */
     .page { display: none; }
     .page.active { display: block; }
-
-    /* NAV */
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 48px; height: 64px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      position: sticky; top: 0; z-index: 200;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; background: rgba(0,0,0,0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 200; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .logo img { height: 90px; width: auto; object-fit: contain; margin: -16px 0; }
     .logo-fallback { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
@@ -33,9 +22,9 @@
     .nav-links a { font-size: 14px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; cursor: pointer; }
     .nav-links a:hover { color: #fff; }
     .nav-right { display: flex; gap: 10px; align-items: center; }
-    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 9px 18px; font-size: 14px; cursor: pointer; font-family: 'Inter', sans-serif; }
     .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
-    .btn-green { background: #1D9E75; border: none; color: #fff; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-green { background: #1D9E75; border: none; color: #fff; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
     .btn-green:hover { background: #179966; }
     .hamburger { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 20px; line-height: 1; }
     .mobile-menu { display: none; flex-direction: column; gap: 0; background: #111; position: sticky; top: 64px; z-index: 199; }
@@ -43,13 +32,13 @@
     .mobile-menu a { font-size: 15px; color: rgba(255,255,255,0.7); text-decoration: none; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
     .mobile-menu a:hover { color: #fff; }
     .mobile-menu-btns { display: flex; gap: 10px; padding: 16px 24px; }
-
-    /* HERO */
+    .user-chip { display: flex; align-items: center; gap: 10px; }
+    .user-chip-avatar { width: 32px; height: 32px; border-radius: 50%; background: #1D9E75; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .user-chip-name { font-size: 13px; color: #fff; font-weight: 600; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hero { position: relative; min-height: 580px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 24px 80px; overflow: hidden; }
     .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400&q=80'); background-size: cover; background-position: center; filter: brightness(0.32); z-index: 0; }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%); z-index: 1; }
     .hero-content { position: relative; z-index: 2; max-width: 660px; width: 100%; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(29,158,117,0.18); border: 1px solid rgba(29,158,117,0.45); color: #5DCAA5; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 24px; margin-bottom: 28px; }
     .hero h1 { font-size: 52px; font-weight: 800; color: #fff; line-height: 1.08; letter-spacing: -1.8px; margin-bottom: 18px; }
     .hero h1 em { color: #1D9E75; font-style: normal; }
     .hero p { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 42px; max-width: 500px; margin-left: auto; margin-right: auto; }
@@ -68,8 +57,6 @@
     .hero-stat:last-child { border-right: none; }
     .hero-stat strong { display: block; font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .hero-stat span { font-size: 13px; color: rgba(255,255,255,0.45); }
-
-    /* CATEGORIES */
     .cats-section { padding: 72px 48px; background: #0d0d0d; }
     .section-eyebrow { font-size: 11px; font-weight: 700; color: #1D9E75; text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 10px; text-align: center; }
     .section-title { font-size: 30px; font-weight: 800; color: #fff; text-align: center; margin-bottom: 36px; letter-spacing: -0.5px; }
@@ -84,8 +71,6 @@
     .cat-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
     .cat-card p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .cat-arrow { margin-top: 10px; font-size: 12px; color: #1D9E75; display: flex; align-items: center; gap: 4px; }
-
-    /* FEATURED PROVIDERS */
     .providers-section { padding: 72px 48px; background: #111; }
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; max-width: 1100px; margin-left: auto; margin-right: auto; }
     .see-all { font-size: 14px; color: #1D9E75; cursor: pointer; display: flex; align-items: center; gap: 5px; text-decoration: none; }
@@ -113,26 +98,20 @@
     .pcard-price strong { color: #fff; font-size: 15px; font-weight: 700; }
     .contact-btn { background: #1D9E75; border: none; color: #fff; border-radius: 9px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; }
     .contact-btn:hover { background: #179966; }
-
-    /* TRUST BAR */
     .trust-bar { background: #0d0d0d; padding: 36px 48px; display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap; }
     .trust-item { display: flex; align-items: center; gap: 14px; }
     .trust-item i { font-size: 24px; color: #1D9E75; flex-shrink: 0; }
     .trust-item strong { display: block; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
     .trust-item p { font-size: 12px; color: rgba(255,255,255,0.45); }
-
-    /* FOOTER */
     footer { background: #080808; padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
     .footer-links { display: flex; gap: 24px; }
     .footer-links a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; }
     .footer-links a:hover { color: rgba(255,255,255,0.7); }
-
-    /* RESULTS PAGE */
     .results-hero { position: relative; padding: 52px 48px 40px; background: #0d0d0d; }
     .results-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400&q=80'); background-size: cover; background-position: center top; filter: brightness(0.12); z-index: 0; }
     .results-hero-content { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
-    .back-btn { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.5); font-size: 13px; cursor: pointer; margin-bottom: 20px; text-decoration: none; transition: color 0.2s; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.5); font-size: 13px; cursor: pointer; margin-bottom: 20px; text-decoration: none; transition: color 0.2s; background: none; border: none; }
     .back-btn:hover { color: #fff; }
     .results-hero h1 { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.8px; margin-bottom: 24px; }
     .results-hero h1 span { color: #1D9E75; }
@@ -158,17 +137,20 @@
     .price-range input[type=range] { width: 100%; accent-color: #1D9E75; margin: 10px 0; }
     .price-labels { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
     .rating-stars { display: flex; flex-direction: column; gap: 8px; }
-    .star-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .star-row { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; }
+    .star-row.active { border-color: #1D9E75; background: rgba(29,158,117,0.1); }
     .star-row i { color: #EF9F27; font-size: 14px; }
     .star-row span { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .star-row.active span { color: #fff; }
     .results-list { flex: 1; padding: 32px 0 32px 32px; }
     .results-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
     .results-count { font-size: 14px; color: rgba(255,255,255,0.5); }
     .results-count strong { color: #fff; }
     .sort-select { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; }
-    .active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; min-height: 1px; }
     .active-filter-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(29,158,117,0.15); border: 1px solid rgba(29,158,117,0.3); color: #5DCAA5; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px; cursor: pointer; }
     .result-cards { display: flex; flex-direction: column; gap: 16px; }
+    .no-results { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.4); font-size: 14px; }
     .rcard { display: flex; background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
     .rcard:hover { border-color: rgba(29,158,117,0.35); transform: translateX(2px); }
     .rcard-img { width: 180px; flex-shrink: 0; position: relative; overflow: hidden; }
@@ -198,16 +180,15 @@
     .btn-green-sm { background: #1D9E75; border: none; color: #fff; border-radius: 8px; padding: 7px 16px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 5px; }
     .btn-green-sm:hover { background: #179966; }
     .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 36px; }
-    .pg-btn { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: rgba(255,255,255,0.5); font-family: 'Inter', sans-serif; }
+    .pg-btn { min-width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: rgba(255,255,255,0.5); font-family: 'Inter', sans-serif; padding: 0 10px; }
     .pg-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
     .pg-btn.active { background: #1D9E75; border-color: #1D9E75; color: #fff; }
-
-    /* PROFILE PAGE */
+    .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .profile-hero { position: relative; min-height: 340px; display: flex; align-items: flex-end; padding: 0 48px 40px; }
-    .profile-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1400&q=80'); background-size: cover; background-position: center; filter: brightness(0.25); z-index: 0; }
+    .profile-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.25); z-index: 0; }
     .profile-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 100%); z-index: 1; }
     .profile-hero-content { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 28px; width: 100%; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
-    .profile-avatar-lg { width: 96px; height: 96px; border-radius: 50%; background: #0C447C; color: #B5D4F4; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.15); }
+    .profile-avatar-lg { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.15); }
     .profile-hero-info { flex: 1; min-width: 200px; }
     .profile-hero-info h1 { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.8px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .profile-hero-info p { font-size: 14px; color: rgba(255,255,255,0.55); display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
@@ -273,6 +254,8 @@
     .contact-field input:focus, .contact-field textarea:focus, .contact-field select:focus { border-color: rgba(29,158,117,0.5); }
     .contact-field input::placeholder, .contact-field textarea::placeholder { color: #444; }
     .contact-field select option { background: #1a1a1a; }
+    .field-error { color: #ff6b6b; font-size: 12px; margin-top: 4px; display: none; }
+    .field-error.show { display: block; }
     .btn-whatsapp { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #25D366; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
     .btn-whatsapp:hover { background: #20bc5a; }
     .btn-enquire { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #1D9E75; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -284,8 +267,27 @@
     .contact-phone i { font-size: 18px; color: #1D9E75; }
     .contact-phone span { font-size: 13px; color: rgba(255,255,255,0.6); }
     .contact-phone strong { display: block; font-size: 14px; color: #fff; }
-
-    /* RESPONSIVE */
+    .contact-success { display: none; background: rgba(29,158,117,0.12); border: 1px solid rgba(29,158,117,0.35); color: #5DCAA5; font-size: 13px; padding: 12px 14px; border-radius: 10px; margin-top: 12px; align-items: center; gap: 8px; }
+    .contact-success.show { display: flex; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 32px; width: 100%; max-width: 400px; position: relative; }
+    .modal-close { position: absolute; top: 18px; right: 18px; background: none; border: none; color: rgba(255,255,255,0.4); font-size: 20px; cursor: pointer; }
+    .modal-close:hover { color: #fff; }
+    .modal-tabs { display: flex; gap: 6px; background: #1a1a1a; border-radius: 10px; padding: 4px; margin-bottom: 24px; }
+    .modal-tab { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); cursor: pointer; background: none; border: none; font-family: 'Inter', sans-serif; }
+    .modal-tab.active { background: #1D9E75; color: #fff; }
+    .modal-title { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .modal-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 22px; }
+    .modal-submit { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #1D9E75; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 6px; }
+    .modal-submit:hover { background: #179966; }
+    .modal-error { background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.3); color: #ff8a8a; font-size: 12px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; display: none; }
+    .modal-error.show { display: block; }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a1a; border: 1px solid rgba(29,158,117,0.4); color: #fff; padding: 14px 22px; border-radius: 10px; font-size: 13px; display: flex; align-items: center; gap: 10px; z-index: 600; opacity: 0; pointer-events: none; transition: all 0.25s; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast i { color: #1D9E75; font-size: 16px; }
     @media (max-width: 900px) {
       .nav { padding: 0 20px; }
       .nav-links, .nav-right { display: none; }
@@ -328,48 +330,45 @@
 </head>
 <body>
 
-  <!-- NAV -->
   <nav class="nav">
     <a href="#" class="logo" onclick="showPage('home')">
       <img src="Proxi-removebg-preview.png" alt="ProxiiPro" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-      <!-- <span class="logo-fallback" style="display:none;">Proxii<span>Pro</span></span> -->
+      <span class="logo-fallback" style="display:none;">Proxii<span>Pro</span></span>
     </a>
     <div class="nav-links">
       <a onclick="showPage('home')">Browse</a>
-      <a href="#">How it works</a>
-      <a href="#">For providers</a>
+      <a onclick="scrollToSection('howItWorks')">How it works</a>
+      <a onclick="scrollToSection('forProviders')">For providers</a>
     </div>
-    <div class="nav-right">
-      <button class="btn-ghost">Sign in</button>
-      <button class="btn-green">Join free</button>
+    <div class="nav-right" id="navRight">
+      <button class="btn-ghost" onclick="openAuthModal('signin')">Sign in</button>
+      <button class="btn-green" onclick="openAuthModal('signup')">Join free</button>
     </div>
     <button class="hamburger" onclick="toggleMenu()"><i class="ti ti-menu-2"></i></button>
   </nav>
 
   <div class="mobile-menu" id="mobileMenu">
     <a onclick="showPage('home'); toggleMenu()">Browse</a>
-    <a href="#">How it works</a>
-    <a href="#">For providers</a>
-    <div class="mobile-menu-btns">
-      <button class="btn-ghost" style="flex:1;">Sign in</button>
-      <button class="btn-green" style="flex:1;">Join free</button>
+    <a onclick="scrollToSection('howItWorks'); toggleMenu()">How it works</a>
+    <a onclick="scrollToSection('forProviders'); toggleMenu()">For providers</a>
+    <div class="mobile-menu-btns" id="mobileMenuBtns">
+      <button class="btn-ghost" style="flex:1;" onclick="openAuthModal('signin'); toggleMenu()">Sign in</button>
+      <button class="btn-green" style="flex:1;" onclick="openAuthModal('signup'); toggleMenu()">Join free</button>
     </div>
   </div>
 
-  <!-- ═══════ HOME PAGE ═══════ -->
   <div id="page-home" class="page active">
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <!-- <div class="hero-badge"><i class="ti ti-map-pin"></i> Trusted pros in your neighbourhood</div> -->
         <h1>Find skilled <em>local experts</em>,<br>verified &amp; ready</h1>
         <p>Electricians, plumbers, tailors, tutors and so on. ProxiiPro connects you to vetted professionals near you, fast.</p>
         <div class="search-bar">
           <i class="ti ti-search"></i>
-          <input type="text" placeholder="What service do you need?" id="heroSearch" />
+          <input type="text" placeholder="What service do you need?" id="heroSearch" onkeydown="if(event.key==='Enter'){goToResults()}" />
           <div class="search-divider"></div>
-          <select>
+          <select id="heroCity">
             <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option>
             <option>Benin City</option><option>Ibadan</option><option>Kano</option>
           </select>
@@ -379,7 +378,7 @@
         <div class="hero-stats">
           <div class="hero-stat"><strong>2,400+</strong><span>Verified providers</span></div>
           <div class="hero-stat"><strong>18k+</strong><span>Jobs completed</span></div>
-          <div class="hero-stat"><strong>4.8 ★</strong><span>Average rating</span></div>
+          <div class="hero-stat"><strong>4.8 star</strong><span>Average rating</span></div>
           <div class="hero-stat"><strong>12 cities</strong><span>And growing</span></div>
         </div>
       </div>
@@ -413,58 +412,82 @@
         <div><p class="section-eyebrow" style="text-align:left;margin-bottom:6px;">Top rated this week</p><h2 class="section-title" style="text-align:left;margin-bottom:0;">Featured providers</h2></div>
         <a class="see-all" onclick="goToResults()">See all providers <i class="ti ti-arrow-right"></i></a>
       </div>
+      <div class="provider-grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="cats-section" id="howItWorks">
+      <p class="section-eyebrow">How it works</p>
+      <h2 class="section-title">Get help in 3 simple steps</h2>
+      <div class="cat-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="cat-card" style="cursor:default;">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-search"></i></div><h3>1. Search &amp; compare</h3><p>Tell us what you need and browse verified pros near you, with real ratings and prices.</p></div>
+        </div>
+        <div class="cat-card" style="cursor:default;">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-message-2"></i></div><h3>2. Contact directly</h3><p>Message on WhatsApp or send an enquiry straight from their profile — no middleman.</p></div>
+        </div>
+        <div class="cat-card" style="cursor:default;">
+          <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=80');"></div>
+          <div class="cat-content"><div class="cat-icon-wrap"><i class="ti ti-circle-check"></i></div><h3>3. Get it done</h3><p>Agree a price, get the job done, then leave a review to help others choose well.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="providers-section" id="forProviders">
+      <div class="section-head" style="align-items:center;">
+        <div><p class="section-eyebrow" style="text-align:left;margin-bottom:6px;">For providers</p><h2 class="section-title" style="text-align:left;margin-bottom:0;">Grow your business on ProxiiPro</h2></div>
+      </div>
       <div class="provider-grid">
-        <div class="pcard">
-          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80');"></div><span class="pcard-category">Electrician</span></div>
+        <div class="pcard" style="cursor:default;">
           <div class="pcard-body">
-            <div class="pcard-top"><div class="avatar" style="background:#0C447C;color:#B5D4F4;">AO</div><div class="pcard-meta"><h4>Adewale Okonkwo <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Lagos Island</p></div></div>
-            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>4.9</strong><span>(127 reviews)</span></div>
-            <div class="pcard-tags"><span class="ptag">Wiring</span><span class="ptag">Generator repair</span><span class="ptag">Inverter</span></div>
-            <div class="pcard-foot"><p class="pcard-price">From <strong>₦8,000</strong>/visit</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+            <div class="cat-icon-wrap"><i class="ti ti-users"></i></div>
+            <h4 style="color:#fff;font-size:15px;font-weight:700;margin:12px 0 6px;">Reach more customers</h4>
+            <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">Get discovered by thousands of people searching for your service in your city.</p>
           </div>
         </div>
-        <div class="pcard">
-          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80');"></div><span class="pcard-category">Tailor</span></div>
+        <div class="pcard" style="cursor:default;">
           <div class="pcard-body">
-            <div class="pcard-top"><div class="avatar" style="background:#72243E;color:#F4C0D1;">FU</div><div class="pcard-meta"><h4>Fatima Usman <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Surulere, Lagos</p></div></div>
-            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>4.8</strong><span>(89 reviews)</span></div>
-            <div class="pcard-tags"><span class="ptag">Aso-oke</span><span class="ptag">Alterations</span><span class="ptag">Agbada</span></div>
-            <div class="pcard-foot"><p class="pcard-price">From <strong>₦5,500</strong>/item</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+            <div class="cat-icon-wrap"><i class="ti ti-shield-check"></i></div>
+            <h4 style="color:#fff;font-size:15px;font-weight:700;margin:12px 0 6px;">Build trust fast</h4>
+            <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">Verified badges and genuine reviews help new customers choose you with confidence.</p>
           </div>
         </div>
-        <div class="pcard">
-          <div class="pcard-img"><div class="pcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80');"></div><span class="pcard-category">Tutor</span></div>
+        <div class="pcard" style="cursor:default;">
           <div class="pcard-body">
-            <div class="pcard-top"><div class="avatar" style="background:#085041;color:#9FE1CB;">CE</div><div class="pcard-meta"><h4>Chidi Eze <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> Yaba, Lagos</p></div></div>
-            <div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>5.0</strong><span>(54 reviews)</span></div>
-            <div class="pcard-tags"><span class="ptag">WAEC prep</span><span class="ptag">JAMB</span><span class="ptag">University</span></div>
-            <div class="pcard-foot"><p class="pcard-price">From <strong>₦3,000</strong>/hr</p><button class="contact-btn"><i class="ti ti-message"></i> Contact</button></div>
+            <div class="cat-icon-wrap"><i class="ti ti-cash"></i></div>
+            <h4 style="color:#fff;font-size:15px;font-weight:700;margin:12px 0 6px;">Set your own prices</h4>
+            <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">List your packages and pricing your way, then manage enquiries directly.</p>
           </div>
         </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn-green" style="padding:13px 28px;font-size:15px;" onclick="openAuthModal('signup')">Join as a provider — it's free</button>
       </div>
     </section>
 
     <div class="trust-bar">
       <div class="trust-item"><i class="ti ti-shield-check"></i><div><strong>Background verified</strong><p>Every provider is screened</p></div></div>
       <div class="trust-item"><i class="ti ti-star"></i><div><strong>Genuine reviews only</strong><p>From real customers</p></div></div>
-      <div class="trust-item"><i class="ti ti-headset"></i><div><strong>Support 7 days a week</strong><p>We're always here for you</p></div></div>
+      <div class="trust-item"><i class="ti ti-headset"></i><div><strong>Support 7 days a week</strong><p>We are always here for you</p></div></div>
       <div class="trust-item"><i class="ti ti-lock"></i><div><strong>Safe &amp; secure</strong><p>Your data is protected</p></div></div>
     </div>
-    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+    <footer><p>&copy; 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
   </div>
 
-  <!-- ═══════ RESULTS PAGE ═══════ -->
   <div id="page-results" class="page">
     <div class="results-hero">
       <div class="results-hero-bg"></div>
       <div class="results-hero-content">
-        <a class="back-btn" onclick="showPage('home')"><i class="ti ti-arrow-left"></i> Back to home</a>
-        <h1>Results for <span id="resultsTitle">all services</span> in <span style="color:#fff;">Lagos</span></h1>
+        <button class="back-btn" onclick="showPage('home')"><i class="ti ti-arrow-left"></i> Back to home</button>
+        <h1>Results for <span id="resultsTitle">all services</span> in <span style="color:#fff;" id="resultsCityLabel">Lagos</span></h1>
         <div class="results-search-bar">
           <i class="ti ti-search"></i>
-          <input type="text" placeholder="Refine your search..." id="resultsSearchInput" />
-          <select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Benin City</option></select>
-          <button>Update</button>
+          <input type="text" placeholder="Refine your search..." id="resultsSearchInput" onkeydown="if(event.key==='Enter'){state.search=this.value; state.page=1; applyFilters();}" />
+          <select id="resultsCity" onchange="document.getElementById('resultsCityLabel').textContent=this.value;">
+            <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Benin City</option>
+          </select>
+          <button onclick="state.search=document.getElementById('resultsSearchInput').value; state.page=1; applyFilters();">Update</button>
         </div>
       </div>
     </div>
@@ -473,247 +496,693 @@
       <aside class="filters-sidebar">
         <div class="filter-group">
           <p class="filter-label">Category</p>
-          <div class="filter-options">
-            <div class="filter-chip active" onclick="toggleFilter(this)"><span><i class="ti ti-layout-grid"></i> All categories</span><small>1,225</small></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-bolt"></i> Electricians</span><small>340</small></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-droplet"></i> Plumbers</span><small>280</small></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-scissors"></i> Tailors</span><small>195</small></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span><i class="ti ti-book-2"></i> Tutors</span><small>410</small></div>
+          <div class="filter-options" id="categoryFilters">
+            <div class="filter-chip active" data-cat="all" onclick="setCategory('all')"><span><i class="ti ti-layout-grid"></i> All categories</span><small id="count-all">0</small></div>
+            <div class="filter-chip" data-cat="Electrician" onclick="setCategory('Electrician')"><span><i class="ti ti-bolt"></i> Electricians</span><small id="count-Electrician">0</small></div>
+            <div class="filter-chip" data-cat="Plumber" onclick="setCategory('Plumber')"><span><i class="ti ti-droplet"></i> Plumbers</span><small id="count-Plumber">0</small></div>
+            <div class="filter-chip" data-cat="Tailor" onclick="setCategory('Tailor')"><span><i class="ti ti-scissors"></i> Tailors</span><small id="count-Tailor">0</small></div>
+            <div class="filter-chip" data-cat="Tutor" onclick="setCategory('Tutor')"><span><i class="ti ti-book-2"></i> Tutors</span><small id="count-Tutor">0</small></div>
           </div>
         </div>
         <div class="filter-group">
           <p class="filter-label">Price range</p>
           <div class="price-range">
-            <input type="range" min="0" max="50000" value="30000" step="1000" oninput="document.getElementById('priceOut').textContent='₦'+Number(this.value).toLocaleString()" />
-            <div class="price-labels"><span>₦0</span><span id="priceOut">₦30,000</span></div>
+            <input type="range" min="0" max="50000" value="50000" step="500" id="priceSlider" oninput="document.getElementById('priceOut').textContent='Up to N'+Number(this.value).toLocaleString(); state.maxPrice=Number(this.value); state.page=1; applyFilters();" />
+            <div class="price-labels"><span>N0</span><span id="priceOut">Up to N50,000</span></div>
           </div>
         </div>
         <div class="filter-group">
           <p class="filter-label">Minimum rating</p>
-          <div class="rating-stars">
-            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><span>5.0 only</span></div>
-            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><span>4.0 &amp; above</span></div>
-            <div class="star-row"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><span>3.0 &amp; above</span></div>
+          <div class="rating-stars" id="ratingFilters">
+            <div class="star-row" data-rating="5" onclick="setRating(5)"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><span>5.0 only</span></div>
+            <div class="star-row" data-rating="4" onclick="setRating(4)"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><span>4.0 and above</span></div>
+            <div class="star-row" data-rating="3" onclick="setRating(3)"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><span>3.0 and above</span></div>
           </div>
         </div>
         <div class="filter-group">
           <p class="filter-label">Availability</p>
           <div class="filter-options">
-            <div class="filter-chip" onclick="toggleFilter(this)"><span>Available today</span></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span>This week</span></div>
-            <div class="filter-chip" onclick="toggleFilter(this)"><span>Verified only</span></div>
+            <div class="filter-chip" data-avail="today" onclick="setAvailability('today')"><span>Available today</span></div>
+            <div class="filter-chip" data-avail="week" onclick="setAvailability('week')"><span>This week</span></div>
+            <div class="filter-chip" data-verified-only onclick="toggleVerifiedOnly()"><span>Verified only</span></div>
           </div>
         </div>
       </aside>
 
       <div class="results-list">
         <div class="results-topbar">
-          <p class="results-count"><strong>247</strong> providers found</p>
-          <select class="sort-select"><option>Sort: Top rated</option><option>Sort: Price low to high</option><option>Sort: Price high to low</option><option>Sort: Most reviews</option><option>Sort: Nearest first</option></select>
+          <p class="results-count"><strong id="resultsCountNum">0</strong> providers found</p>
+          <select class="sort-select" id="sortSelect" onchange="state.sort=this.value; applyFilters();">
+            <option value="rating">Sort: Top rated</option>
+            <option value="price-asc">Sort: Price low to high</option>
+            <option value="price-desc">Sort: Price high to low</option>
+            <option value="reviews">Sort: Most reviews</option>
+            <option value="distance">Sort: Nearest first</option>
+          </select>
         </div>
-        <div class="active-filters">
-          <span class="active-filter-tag">Lagos <i class="ti ti-x"></i></span>
-          <span class="active-filter-tag">Verified <i class="ti ti-x"></i></span>
-        </div>
-        <div class="result-cards">
-
-          <div class="rcard">
-            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80');"></div><span class="rcard-img-cat">Electrician</span></div>
-            <div class="rcard-body">
-              <div>
-                <div class="rcard-top"><div class="rcard-info"><h3>Adewale Okonkwo <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Lagos Island · 1.2km away</p></div><div class="rcard-price-block"><strong>₦8,000</strong><span>per visit</span></div></div>
-                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.9</strong><span>(127 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 312 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~20 min response</div></div>
-                <div class="rcard-tags"><span class="ptag">Wiring</span><span class="ptag">Generator repair</span><span class="ptag">Inverter install</span><span class="ptag">Solar setup</span></div>
-              </div>
-              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available today</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
-            </div>
-          </div>
-
-          <div class="rcard">
-            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80');"></div><span class="rcard-img-cat">Tutor</span></div>
-            <div class="rcard-body">
-              <div>
-                <div class="rcard-top"><div class="rcard-info"><h3>Chidi Eze <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Yaba · 2.8km away</p></div><div class="rcard-price-block"><strong>₦3,000</strong><span>per hour</span></div></div>
-                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>5.0</strong><span>(54 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 98 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~10 min response</div></div>
-                <div class="rcard-tags"><span class="ptag">WAEC prep</span><span class="ptag">JAMB</span><span class="ptag">Maths</span><span class="ptag">Physics</span></div>
-              </div>
-              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available today</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
-            </div>
-          </div>
-
-          <div class="rcard">
-            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&q=80');"></div><span class="rcard-img-cat">Tailor</span></div>
-            <div class="rcard-body">
-              <div>
-                <div class="rcard-top"><div class="rcard-info"><h3>Fatima Usman <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span></h3><p><i class="ti ti-map-pin"></i> Surulere · 3.5km away</p></div><div class="rcard-price-block"><strong>₦5,500</strong><span>per item</span></div></div>
-                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.8</strong><span>(89 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 204 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~1 hr response</div></div>
-                <div class="rcard-tags"><span class="ptag">Aso-oke</span><span class="ptag">Agbada</span><span class="ptag">Alterations</span><span class="ptag">Wedding outfits</span></div>
-              </div>
-              <div class="rcard-foot"><p class="rcard-avail"><i class="ti ti-circle-check"></i> Available this week</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
-            </div>
-          </div>
-
-          <div class="rcard">
-            <div class="rcard-img"><div class="rcard-img-bg" style="background-image:url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80');"></div><span class="rcard-img-cat">Plumber</span></div>
-            <div class="rcard-body">
-              <div>
-                <div class="rcard-top"><div class="rcard-info"><h3>Emeka Nwosu</h3><p><i class="ti ti-map-pin"></i> Ikeja · 5.1km away</p></div><div class="rcard-price-block"><strong>₦6,000</strong><span>per visit</span></div></div>
-                <div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>4.6</strong><span>(43 reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> 87 jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ~45 min response</div></div>
-                <div class="rcard-tags"><span class="ptag">Pipe repair</span><span class="ptag">Drainage</span><span class="ptag">Bathroom fitting</span></div>
-              </div>
-              <div class="rcard-foot"><p class="rcard-avail" style="color:rgba(255,255,255,0.4);"><i class="ti ti-clock" style="color:rgba(255,255,255,0.4);"></i> Available tomorrow</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="goToProfile()">View profile</button><button class="btn-green-sm"><i class="ti ti-message"></i> Contact</button></div></div>
-            </div>
-          </div>
-
-        </div>
-        <div class="pagination">
-          <button class="pg-btn"><i class="ti ti-chevron-left"></i></button>
-          <button class="pg-btn active">1</button>
-          <button class="pg-btn">2</button>
-          <button class="pg-btn">3</button>
-          <span style="color:rgba(255,255,255,0.3);font-size:13px;">...</span>
-          <button class="pg-btn">12</button>
-          <button class="pg-btn"><i class="ti ti-chevron-right"></i></button>
-        </div>
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="result-cards" id="resultCards"></div>
+        <div class="pagination" id="pagination"></div>
       </div>
     </div>
-    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+    <footer><p>&copy; 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
   </div>
 
-  <!-- ═══════ PROFILE PAGE ═══════ -->
   <div id="page-profile" class="page">
-    <div class="profile-hero">
-      <div class="profile-hero-bg"></div>
-      <div class="profile-hero-overlay"></div>
-      <div class="profile-hero-content">
-        <div class="profile-avatar-lg">AO</div>
-        <div class="profile-hero-info">
-          <h1>Adewale Okonkwo <span class="verified-badge" style="font-size:12px;padding:4px 10px;"><i class="ti ti-shield-check"></i> Verified</span></h1>
-          <p><i class="ti ti-bolt"></i> Master Electrician &nbsp;·&nbsp; <i class="ti ti-map-pin"></i> Lagos Island, Lagos</p>
-          <div class="profile-hero-badges">
-            <span class="pbadge pbadge-green"><i class="ti ti-trophy"></i> Top Rated 2026</span>
-            <span class="pbadge pbadge-white"><i class="ti ti-clock"></i> Responds fast</span>
-            <span class="pbadge pbadge-white"><i class="ti ti-repeat"></i> 85% repeat clients</span>
-          </div>
-        </div>
-        <div class="profile-hero-rating">
-          <strong>4.9</strong>
-          <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i></div>
-          <span>127 reviews</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="background:#0d0d0d;padding:16px 48px;">
-      <div style="max-width:1100px;margin:0 auto;">
-        <a class="back-btn" onclick="showPage('results')"><i class="ti ti-arrow-left"></i> Back to results</a>
-      </div>
-    </div>
-
-    <div class="profile-stats">
-      <div class="profile-stats-inner">
-        <div class="pstat"><strong>312</strong><span>Jobs completed</span></div>
-        <div class="pstat"><strong>~20 min</strong><span>Response time</span></div>
-        <div class="pstat"><strong>7 yrs</strong><span>Experience</span></div>
-        <div class="pstat"><strong>85%</strong><span>Repeat clients</span></div>
-        <div class="pstat"><strong>Lagos</strong><span>Service area</span></div>
-      </div>
-    </div>
-
-    <div style="background:#0a0a0a;">
-      <div class="profile-body">
-        <div class="profile-main">
-
-          <div class="profile-section">
-            <h2><i class="ti ti-user"></i> About</h2>
-            <p class="profile-bio">I'm a certified master electrician with over 7 years of hands-on experience in residential and commercial electrical work across Lagos. I specialise in complete home wiring, inverter and solar installations, generator repairs, and all forms of electrical fault-finding.</p>
-            <p class="profile-bio">I take safety seriously — every job I do is tested and signed off before I leave. I work clean, communicate clearly, and always show up on time. My clients keep coming back because the work is done right the first time.</p>
-            <div class="profile-skills">
-              <span class="skill-tag">Home wiring</span><span class="skill-tag">Generator repair</span><span class="skill-tag">Inverter installation</span>
-              <span class="skill-tag">Solar setup</span><span class="skill-tag">Electrical fault-finding</span><span class="skill-tag">Panel upgrade</span><span class="skill-tag">Security lighting</span>
-            </div>
-          </div>
-
-          <div class="profile-section">
-            <h2><i class="ti ti-tag"></i> Pricing &amp; Packages</h2>
-            <div class="pricing-grid">
-              <div class="price-card">
-                <p class="price-card-label">Basic</p><p class="price-card-amount">₦8,000</p><p class="price-card-unit">per visit</p>
-                <ul class="price-card-features"><li><i class="ti ti-check"></i>Fault diagnosis</li><li><i class="ti ti-check"></i>Minor repairs</li><li><i class="ti ti-check"></i>Up to 2 hours</li></ul>
-                <button class="price-card-btn price-card-btn-outline">Choose Basic</button>
-              </div>
-              <div class="price-card featured">
-                <p class="price-card-label">⭐ Popular</p><p class="price-card-amount">₦18,000</p><p class="price-card-unit">half day</p>
-                <ul class="price-card-features"><li><i class="ti ti-check"></i>Full wiring job</li><li><i class="ti ti-check"></i>Parts sourcing</li><li><i class="ti ti-check"></i>Up to 5 hours</li><li><i class="ti ti-check"></i>Safety test included</li></ul>
-                <button class="price-card-btn price-card-btn-green">Choose Standard</button>
-              </div>
-              <div class="price-card">
-                <p class="price-card-label">Premium</p><p class="price-card-amount">₦35,000</p><p class="price-card-unit">full day</p>
-                <ul class="price-card-features"><li><i class="ti ti-check"></i>Complete installation</li><li><i class="ti ti-check"></i>Inverter / solar</li><li><i class="ti ti-check"></i>Full-day coverage</li><li><i class="ti ti-check"></i>30-day warranty</li></ul>
-                <button class="price-card-btn price-card-btn-outline">Choose Premium</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="profile-section">
-            <h2><i class="ti ti-star"></i> Reviews <span style="font-size:13px;color:rgba(255,255,255,0.35);font-weight:400;">(127)</span></h2>
-            <div class="reviews-list">
-              <div class="review-card">
-                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#1a3a5c;color:#7ab4e0;">TA</div><div><p class="reviewer-name">Tunde Adesanya</p><p class="reviewer-date">2 weeks ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
-                <p class="review-text">Adewale fixed our inverter issue in under an hour. He was professional, explained everything clearly, and his pricing was fair. Will definitely call him again.</p>
-                <p class="review-service-tag"><i class="ti ti-bolt"></i> Inverter repair</p>
-              </div>
-              <div class="review-card">
-                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#2d1a3a;color:#c49fe0;">NK</div><div><p class="reviewer-name">Ngozi Kalu</p><p class="reviewer-date">1 month ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div></div>
-                <p class="review-text">Absolutely brilliant. He rewired our entire flat and installed a solar system. Super clean job, no mess left behind. Neighbours have already asked for his number!</p>
-                <p class="review-service-tag"><i class="ti ti-bolt"></i> Full wiring + solar</p>
-              </div>
-              <div class="review-card">
-                <div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:#1a3324;color:#7ae0a8;">BO</div><div><p class="reviewer-name">Biodun Olawale</p><p class="reviewer-date">2 months ago</p></div></div><div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div></div>
-                <p class="review-text">Good work overall. Generator has been running smoothly since he fixed it. Took a bit longer than expected but the quality was there. Would recommend.</p>
-                <p class="review-service-tag"><i class="ti ti-bolt"></i> Generator repair</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="profile-sidebar">
-          <div class="contact-card">
-            <h3>Get in touch</h3>
-            <p>Send an enquiry or reach out directly</p>
-            <div class="contact-field"><label>Your name</label><input type="text" placeholder="e.g. Amaka Johnson" /></div>
-            <div class="contact-field"><label>Service needed</label><select><option>Home wiring</option><option>Generator repair</option><option>Inverter installation</option><option>Solar setup</option><option>Other</option></select></div>
-            <div class="contact-field"><label>Message</label><textarea rows="3" placeholder="Describe your job briefly..."></textarea></div>
-            <button class="btn-whatsapp"><i class="ti ti-brand-whatsapp" style="font-size:18px;"></i> Message on WhatsApp</button>
-            <button class="btn-enquire"><i class="ti ti-send"></i> Send Enquiry</button>
-            <div class="contact-divider"><span>or call directly</span></div>
-            <div class="contact-phone"><i class="ti ti-phone"></i><div><span>Phone number</span><strong>+234 801 234 5678</strong></div></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <footer><p>© 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
+    <div id="profileContent"></div>
+    <footer><p>&copy; 2026 ProxiiPro. All rights reserved.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div></footer>
   </div>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()"><i class="ti ti-x"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab" id="tabSignin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="modal-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-form" id="formSignin">
+        <p class="modal-title">Welcome back</p>
+        <p class="modal-sub">Sign in to contact providers and track enquiries.</p>
+        <div class="modal-error" id="signinError"></div>
+        <div class="contact-field"><label>Email</label><input type="email" id="signinEmail" placeholder="you@example.com" /></div>
+        <div class="contact-field"><label>Password</label><input type="password" id="signinPassword" placeholder="password" /></div>
+        <button class="modal-submit" onclick="handleSignIn()">Sign In</button>
+      </div>
+
+      <div class="auth-form" id="formSignup">
+        <p class="modal-title">Create your account</p>
+        <p class="modal-sub">Join free, takes less than a minute.</p>
+        <div class="modal-error" id="signupError"></div>
+        <div class="contact-field"><label>Full name</label><input type="text" id="signupName" placeholder="e.g. Amaka Johnson" /></div>
+        <div class="contact-field"><label>Email</label><input type="email" id="signupEmail" placeholder="you@example.com" /></div>
+        <div class="contact-field"><label>Password</label><input type="password" id="signupPassword" placeholder="At least 6 characters" /></div>
+        <button class="modal-submit" onclick="handleSignUp()">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="ti ti-circle-check"></i><span id="toastMsg">Done</span></div>
 
   <script>
-    function showPage(name) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + name).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function goToResults(category) {
-      const query = category || document.getElementById('heroSearch').value || 'all services';
-      document.getElementById('resultsTitle').textContent = query;
-      if (document.getElementById('resultsSearchInput')) {
-        document.getElementById('resultsSearchInput').value = query === 'all services' ? '' : query;
+    let providers = [
+      {
+        id: 1, name: "Adewale Okonkwo", category: "Electrician",
+        initials: "AO", avatarBg: "#0C447C", avatarColor: "#B5D4F4",
+        location: "Lagos Island", distanceKm: 1.2, rating: 4.9, reviewsCount: 127, verified: true,
+        price: 8000, priceUnit: "per visit", tags: ["Wiring","Generator repair","Inverter","Solar setup"],
+        jobsDone: 312, responseTime: "about 20 min", availability: "today",
+        img: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=700&q=80",
+        experience: "7 yrs", repeatClients: "85%",
+        bio: [
+          "I am a certified master electrician with over 7 years of hands-on experience in residential and commercial electrical work across Lagos. I specialise in complete home wiring, inverter and solar installations, generator repairs, and all forms of electrical fault-finding.",
+          "I take safety seriously, every job I do is tested and signed off before I leave. I work clean, communicate clearly, and always show up on time."
+        ],
+        skills: ["Home wiring","Generator repair","Inverter installation","Solar setup","Electrical fault-finding","Panel upgrade","Security lighting"],
+        pricing: [
+          { label: "Basic", amount: 8000, unit: "per visit", features: ["Fault diagnosis","Minor repairs","Up to 2 hours"], featured: false },
+          { label: "Popular", amount: 18000, unit: "half day", features: ["Full wiring job","Parts sourcing","Up to 5 hours","Safety test included"], featured: true },
+          { label: "Premium", amount: 35000, unit: "full day", features: ["Complete installation","Inverter or solar","Full-day coverage","30-day warranty"], featured: false }
+        ],
+        reviews: [
+          { name: "Tunde Adesanya", initials: "TA", bg: "#1a3a5c", color: "#7ab4e0", date: "2 weeks ago", stars: 5, text: "Adewale fixed our inverter issue in under an hour. He was professional, explained everything clearly, and his pricing was fair.", service: "Inverter repair" },
+          { name: "Ngozi Kalu", initials: "NK", bg: "#2d1a3a", color: "#c49fe0", date: "1 month ago", stars: 5, text: "Absolutely brilliant. He rewired our entire flat and installed a solar system. Super clean job, no mess left behind.", service: "Full wiring plus solar" },
+          { name: "Biodun Olawale", initials: "BO", bg: "#1a3324", color: "#7ae0a8", date: "2 months ago", stars: 4, text: "Good work overall. Generator has been running smoothly since he fixed it. Took a bit longer than expected.", service: "Generator repair" }
+        ],
+        phone: "2348012345678"
+      },
+      {
+        id: 2, name: "Fatima Usman", category: "Tailor",
+        initials: "FU", avatarBg: "#72243E", avatarColor: "#F4C0D1",
+        location: "Surulere", distanceKm: 3.5, rating: 4.8, reviewsCount: 89, verified: true,
+        price: 5500, priceUnit: "per item", tags: ["Aso-oke","Alterations","Agbada","Wedding outfits"],
+        jobsDone: 204, responseTime: "about 1 hr", availability: "week",
+        img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=700&q=80",
+        experience: "5 yrs", repeatClients: "78%",
+        bio: [
+          "I design and sew custom traditional and formal wear, Aso-oke, Agbada, wedding outfits, and everyday alterations. Every piece is measured and fitted personally.",
+          "I pride myself on precise fitting and finishing details other tailors skip. Most orders are ready within a week."
+        ],
+        skills: ["Aso-oke","Agbada","Wedding outfits","Alterations","Fabric sourcing","Custom fittings"],
+        pricing: [
+          { label: "Basic", amount: 5500, unit: "per item", features: ["Simple alterations","1 fitting session"], featured: false },
+          { label: "Popular", amount: 15000, unit: "per outfit", features: ["Custom design","2 fittings","Fabric sourcing help"], featured: true },
+          { label: "Premium", amount: 45000, unit: "per outfit", features: ["Bridal or occasion wear","Unlimited fittings","Premium fabric included"], featured: false }
+        ],
+        reviews: [
+          { name: "Amina Bello", initials: "AB", bg: "#3a1a2d", color: "#e09fc4", date: "3 weeks ago", stars: 5, text: "My wedding Aso-oke came out perfectly. Fatima listened to exactly what I wanted.", service: "Wedding outfit" },
+          { name: "Ibrahim Sule", initials: "IS", bg: "#1a2d3a", color: "#9fc4e0", date: "2 months ago", stars: 5, text: "Great alteration work on my Agbada, fit like it was made for me from scratch.", service: "Alterations" }
+        ],
+        phone: "2348023456789"
+      },
+      {
+        id: 3, name: "Chidi Eze", category: "Tutor",
+        initials: "CE", avatarBg: "#085041", avatarColor: "#9FE1CB",
+        location: "Yaba", distanceKm: 2.8, rating: 5.0, reviewsCount: 54, verified: true,
+        price: 3000, priceUnit: "per hr", tags: ["WAEC prep","JAMB","Maths","Physics"],
+        jobsDone: 98, responseTime: "about 10 min", availability: "today",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80",
+        experience: "4 yrs", repeatClients: "90%",
+        bio: [
+          "I tutor secondary school and university-entry students in Maths and Physics, with a strong focus on WAEC and JAMB exam prep.",
+          "My sessions are built around practice questions and past papers, I track each student's weak areas and adjust the plan every week."
+        ],
+        skills: ["WAEC prep","JAMB prep","Mathematics","Physics","Exam technique","Homework support"],
+        pricing: [
+          { label: "Basic", amount: 3000, unit: "per hr", features: ["1-on-1 session","Homework help"], featured: false },
+          { label: "Popular", amount: 20000, unit: "per month, 2x per week", features: ["Weekly progress tracking","Practice tests","Priority scheduling"], featured: true },
+          { label: "Premium", amount: 45000, unit: "per month, daily", features: ["Daily sessions","Full syllabus coverage","Mock exams included"], featured: false }
+        ],
+        reviews: [
+          { name: "Grace Umeh", initials: "GU", bg: "#3a2d1a", color: "#e0c49f", date: "1 week ago", stars: 5, text: "My son went from a C to an A in Physics after 2 months with Chidi. Excellent teacher.", service: "Physics tutoring" },
+          { name: "Femi Adeyemi", initials: "FA", bg: "#1a3a2d", color: "#9fe0c4", date: "1 month ago", stars: 5, text: "Very patient, explains concepts clearly and always on time.", service: "JAMB prep" }
+        ],
+        phone: "2348034567890"
+      },
+      {
+        id: 4, name: "Emeka Nwosu", category: "Plumber",
+        initials: "EN", avatarBg: "#1a3a4a", avatarColor: "#8fc7e0",
+        location: "Ikeja", distanceKm: 5.1, rating: 4.6, reviewsCount: 43, verified: false,
+        price: 6000, priceUnit: "per visit", tags: ["Pipe repair","Drainage","Bathroom fitting"],
+        jobsDone: 87, responseTime: "about 45 min", availability: "tomorrow",
+        img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80",
+        experience: "6 yrs", repeatClients: "65%",
+        bio: [
+          "I handle pipe repairs, drainage issues and full bathroom fittings across Ikeja and nearby areas.",
+          "I am upfront about pricing before starting any job, no surprises."
+        ],
+        skills: ["Pipe repair","Drainage","Bathroom fitting","Leak detection","Water heater install"],
+        pricing: [
+          { label: "Basic", amount: 6000, unit: "per visit", features: ["Leak diagnosis","Minor repairs"], featured: false },
+          { label: "Popular", amount: 16000, unit: "half day", features: ["Bathroom fitting","Parts included","Up to 4 hours"], featured: true },
+          { label: "Premium", amount: 30000, unit: "full day", features: ["Full plumbing overhaul","Water heater install","30-day warranty"], featured: false }
+        ],
+        reviews: [
+          { name: "Kunle Ojo", initials: "KO", bg: "#3a1a1a", color: "#e09f9f", date: "2 weeks ago", stars: 4, text: "Fixed our drainage problem quickly. Reasonably priced.", service: "Drainage repair" }
+        ],
+        phone: "2348045678901"
+      },
+      {
+        id: 5, name: "Ngozi Bello", category: "Electrician",
+        initials: "NB", avatarBg: "#4a1a3a", avatarColor: "#e08fc7",
+        location: "Lekki", distanceKm: 6.4, rating: 4.7, reviewsCount: 65, verified: true,
+        price: 9500, priceUnit: "per visit", tags: ["Panel upgrade","Security lighting","Smart home wiring"],
+        jobsDone: 150, responseTime: "about 30 min", availability: "today",
+        img: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=700&q=80",
+        experience: "9 yrs", repeatClients: "80%",
+        bio: [
+          "I specialise in modern electrical setups, panel upgrades, security lighting, and smart home wiring for new builds and renovations in Lekki.",
+          "Certified and insured, with a strong focus on code-compliant, future-proof installs."
+        ],
+        skills: ["Panel upgrade","Security lighting","Smart home wiring","CCTV wiring","Home automation"],
+        pricing: [
+          { label: "Basic", amount: 9500, unit: "per visit", features: ["Fault diagnosis","Minor upgrades"], featured: false },
+          { label: "Popular", amount: 25000, unit: "half day", features: ["Panel upgrade","Security lighting install","Up to 5 hours"], featured: true },
+          { label: "Premium", amount: 60000, unit: "full day", features: ["Smart home wiring","Full property coverage","60-day warranty"], featured: false }
+        ],
+        reviews: [
+          { name: "Chioma Nnamdi", initials: "CN", bg: "#1a3a3a", color: "#9fe0e0", date: "3 weeks ago", stars: 5, text: "Ngozi upgraded our panel and set up smart lighting throughout the house. Excellent, tidy work.", service: "Smart home wiring" }
+        ],
+        phone: "2348056789012"
+      },
+      {
+        id: 6, name: "Tunde Bakare", category: "Tutor",
+        initials: "TB", avatarBg: "#3a2d4a", avatarColor: "#c4a8e0",
+        location: "Ikeja", distanceKm: 4.0, rating: 4.5, reviewsCount: 31, verified: false,
+        price: 2500, priceUnit: "per hr", tags: ["English","Literature","SAT prep"],
+        jobsDone: 60, responseTime: "about 15 min", availability: "week",
+        img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80",
+        experience: "3 yrs", repeatClients: "60%",
+        bio: [
+          "I tutor English Language, Literature and SAT prep for secondary school students and those planning to study abroad.",
+          "My approach focuses on reading comprehension, essay structure, and vocabulary building through real practice tests."
+        ],
+        skills: ["English Language","Literature","SAT prep","Essay writing","Comprehension"],
+        pricing: [
+          { label: "Basic", amount: 2500, unit: "per hr", features: ["1-on-1 session"], featured: false },
+          { label: "Popular", amount: 18000, unit: "per month, 2x per week", features: ["Progress tracking","Practice essays"], featured: true },
+          { label: "Premium", amount: 38000, unit: "per month, daily", features: ["Daily sessions","Full SAT mock tests"], featured: false }
+        ],
+        reviews: [
+          { name: "Yemi Alade", initials: "YA", bg: "#2d1a1a", color: "#e0a89f", date: "1 month ago", stars: 4, text: "Helped my daughter a lot with her SAT essay writing. Would recommend.", service: "SAT prep" }
+        ],
+        phone: "2348067890123"
       }
-      showPage('results');
+    ];
+
+    let state = { category: "all", maxPrice: 50000, minRating: 0, availability: null, verifiedOnly: false, search: "", sort: "rating", page: 1 };
+    let PER_PAGE = 4;
+
+    function showPage(name) {
+      let pages = document.querySelectorAll(".page");
+      for (let i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+      document.getElementById("page-" + name).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function goToProfile() { showPage('profile'); }
-    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-    function toggleFilter(el) { el.classList.toggle('active'); }
+
+    function scrollToSection(sectionId) {
+      showPage("home");
+      setTimeout(function() {
+        let el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function goToResults(category) {
+      let heroInput = document.getElementById("heroSearch");
+      let searchVal = heroInput ? heroInput.value : "";
+      state.search = searchVal || "";
+      state.page = 1;
+      if (category) {
+        let map = { "Electricians": "Electrician", "Plumbers": "Plumber", "Tailors": "Tailor", "Tutors": "Tutor" };
+        state.category = map[category] || "all";
+      } else if (!searchVal) {
+        state.category = "all";
+      }
+      document.getElementById("resultsTitle").textContent = category || (searchVal || "all services");
+      let resultsInput = document.getElementById("resultsSearchInput");
+      if (resultsInput) resultsInput.value = searchVal || "";
+      showPage("results");
+      syncFilterUI();
+      applyFilters();
+    }
+
+    function goToProfile(id) {
+      let p = null;
+      for (let i = 0; i < providers.length; i++) { if (providers[i].id === id) { p = providers[i]; break; } }
+      if (!p) return;
+      renderProfile(p);
+      showPage("profile");
+    }
+
+    function toggleMenu() { document.getElementById("mobileMenu").classList.toggle("open"); }
+
+    function setCategory(cat) {
+      state.category = cat; state.page = 1;
+      let chips = document.querySelectorAll("#categoryFilters .filter-chip");
+      for (let i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i].dataset.cat === cat);
+      applyFilters();
+    }
+    function setRating(r) {
+      state.minRating = (state.minRating === r) ? 0 : r; state.page = 1;
+      let rows = document.querySelectorAll("#ratingFilters .star-row");
+      for (let i = 0; i < rows.length; i++) rows[i].classList.toggle("active", Number(rows[i].dataset.rating) === state.minRating);
+      applyFilters();
+    }
+    function setAvailability(a) {
+      state.availability = (state.availability === a) ? null : a; state.page = 1;
+      let chips = document.querySelectorAll("[data-avail]");
+      for (let i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i].dataset.avail === state.availability);
+      applyFilters();
+    }
+    function toggleVerifiedOnly() {
+      state.verifiedOnly = !state.verifiedOnly; state.page = 1;
+      document.querySelector("[data-verified-only]").classList.toggle("active", state.verifiedOnly);
+      applyFilters();
+    }
+    function clearFilter(key) {
+      if (key === "category") state.category = "all";
+      if (key === "rating") state.minRating = 0;
+      if (key === "availability") state.availability = null;
+      if (key === "verified") state.verifiedOnly = false;
+      if (key === "search") { state.search = ""; let ri = document.getElementById("resultsSearchInput"); if (ri) ri.value = ""; }
+      if (key === "price") { state.maxPrice = 50000; document.getElementById("priceSlider").value = 50000; document.getElementById("priceOut").textContent = "Up to N50,000"; }
+      state.page = 1;
+      syncFilterUI();
+      applyFilters();
+    }
+    function syncFilterUI() {
+      let catChips = document.querySelectorAll("#categoryFilters .filter-chip");
+      for (let i = 0; i < catChips.length; i++) catChips[i].classList.toggle("active", catChips[i].dataset.cat === state.category);
+      let rows = document.querySelectorAll("#ratingFilters .star-row");
+      for (let j = 0; j < rows.length; j++) rows[j].classList.toggle("active", Number(rows[j].dataset.rating) === state.minRating);
+      let availChips = document.querySelectorAll("[data-avail]");
+      for (let k = 0; k < availChips.length; k++) availChips[k].classList.toggle("active", availChips[k].dataset.avail === state.availability);
+      document.querySelector("[data-verified-only]").classList.toggle("active", state.verifiedOnly);
+    }
+
+    function getFiltered() {
+      let list = providers.filter(function(p) {
+        if (state.category !== "all" && p.category !== state.category) return false;
+        if (p.price > state.maxPrice) return false;
+        if (state.minRating) {
+          if (state.minRating === 5 && p.rating !== 5) return false;
+          if (state.minRating !== 5 && p.rating < state.minRating) return false;
+        }
+        if (state.availability === "today" && p.availability !== "today") return false;
+        if (state.availability === "week" && !(p.availability === "today" || p.availability === "week")) return false;
+        if (state.verifiedOnly && !p.verified) return false;
+        if (state.search) {
+          let q = state.search.toLowerCase();
+          let hay = (p.name + " " + p.category + " " + p.tags.join(" ")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      list.sort(function(a, b) {
+        if (state.sort === "price-asc") return a.price - b.price;
+        if (state.sort === "price-desc") return b.price - a.price;
+        if (state.sort === "reviews") return b.reviewsCount - a.reviewsCount;
+        if (state.sort === "distance") return a.distanceKm - b.distanceKm;
+        return b.rating - a.rating;
+      });
+      return list;
+    }
+
+    function applyFilters() {
+      let filtered = getFiltered();
+      updateCategoryCounts();
+      renderActiveFilterTags();
+      document.getElementById("resultsCountNum").textContent = filtered.length;
+      let totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+      if (state.page > totalPages) state.page = totalPages;
+      let start = (state.page - 1) * PER_PAGE;
+      let pageItems = filtered.slice(start, start + PER_PAGE);
+      renderResultCards(pageItems);
+      renderPagination(totalPages);
+    }
+
+    function updateCategoryCounts() {
+      let base = providers.filter(function(p) {
+        if (p.price > state.maxPrice) return false;
+        if (state.minRating) {
+          if (state.minRating === 5 && p.rating !== 5) return false;
+          if (state.minRating !== 5 && p.rating < state.minRating) return false;
+        }
+        if (state.availability === "today" && p.availability !== "today") return false;
+        if (state.availability === "week" && !(p.availability === "today" || p.availability === "week")) return false;
+        if (state.verifiedOnly && !p.verified) return false;
+        if (state.search) {
+          let q = state.search.toLowerCase();
+          let hay = (p.name + " " + p.category + " " + p.tags.join(" ")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      document.getElementById("count-all").textContent = base.length;
+      let cats = ["Electrician","Plumber","Tailor","Tutor"];
+      for (let i = 0; i < cats.length; i++) {
+        let c = cats[i];
+        let n = base.filter(function(p) { return p.category === c; }).length;
+        document.getElementById("count-" + c).textContent = n;
+      }
+    }
+
+    function renderActiveFilterTags() {
+      let wrap = document.getElementById("activeFilters");
+      let html = "";
+      if (state.search) html += tagHtml('Search: "' + escapeHtml(state.search) + '"', "search");
+      if (state.category !== "all") html += tagHtml(state.category + "s", "category");
+      if (state.maxPrice < 50000) html += tagHtml("Up to N" + state.maxPrice.toLocaleString(), "price");
+      if (state.minRating) html += tagHtml(state.minRating + ".0" + (state.minRating === 5 ? " only" : "+"), "rating");
+      if (state.availability) html += tagHtml(state.availability === "today" ? "Available today" : "This week", "availability");
+      if (state.verifiedOnly) html += tagHtml("Verified only", "verified");
+      wrap.innerHTML = html;
+    }
+    function tagHtml(label, key) {
+      return '<span class="active-filter-tag" onclick="clearFilter(&quot;' + key + '&quot;)">' + label + ' <i class="ti ti-x"></i></span>';
+    }
+
+    function starsHtml(rating) {
+      let html = "";
+      let full = Math.floor(rating);
+      let half = (rating - full) >= 0.5;
+      for (let i = 0; i < full; i++) html += '<i class="ti ti-star-filled"></i>';
+      if (half) html += '<i class="ti ti-star-half-filled"></i>';
+      let rest = 5 - full - (half ? 1 : 0);
+      for (let j = 0; j < rest; j++) html += '<i class="ti ti-star"></i>';
+      return html;
+    }
+    function escapeHtml(s) { let d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+    function availLabel(a) { return a === "today" ? "Available today" : (a === "week" ? "Available this week" : "Available tomorrow"); }
+
+    function renderResultCards(list) {
+      let wrap = document.getElementById("resultCards");
+      if (!list.length) { wrap.innerHTML = '<div class="no-results"><i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:10px;"></i>No providers match your filters. Try adjusting them.</div>'; return; }
+      let html = "";
+      for (let i = 0; i < list.length; i++) {
+        let p = list[i];
+        html += '<div class="rcard" onclick="goToProfile(' + p.id + ')">';
+        html += '<div class="rcard-img"><div class="rcard-img-bg" style="background-image:url(&quot;' + p.img + '&quot;);"></div><span class="rcard-img-cat">' + p.category + '</span></div>';
+        html += '<div class="rcard-body"><div>';
+        html += '<div class="rcard-top"><div class="rcard-info"><h3>' + p.name + (p.verified ? ' <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span>' : '') + '</h3><p><i class="ti ti-map-pin"></i> ' + p.location + ' - ' + p.distanceKm + 'km away</p></div><div class="rcard-price-block"><strong>N' + p.price.toLocaleString() + '</strong><span>' + p.priceUnit + '</span></div></div>';
+        html += '<div class="rcard-mid"><div class="rcard-rating"><i class="ti ti-star-filled"></i><strong>' + p.rating.toFixed(1) + '</strong><span>(' + p.reviewsCount + ' reviews)</span></div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-briefcase"></i> ' + p.jobsDone + ' jobs done</div><div class="rcard-dot"></div><div class="rcard-jobs"><i class="ti ti-clock"></i> ' + p.responseTime + ' response</div></div>';
+        html += '<div class="rcard-tags">';
+        for (let t = 0; t < p.tags.length; t++) html += '<span class="ptag">' + p.tags[t] + '</span>';
+        html += '</div></div>';
+        html += '<div class="rcard-foot"><p class="rcard-avail" style="' + (p.availability === "tomorrow" ? "color:rgba(255,255,255,0.4);" : "") + '"><i class="ti ti-circle-check"></i> ' + availLabel(p.availability) + '</p><div class="rcard-btns"><button class="btn-outline-sm" onclick="event.stopPropagation(); goToProfile(' + p.id + ')">View profile</button><button class="btn-green-sm" onclick="event.stopPropagation(); quickWhatsApp(' + p.id + ')"><i class="ti ti-message"></i> Contact</button></div></div>';
+        html += '</div></div>';
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderPagination(totalPages) {
+      let wrap = document.getElementById("pagination");
+      if (totalPages <= 1) { wrap.innerHTML = ""; return; }
+      let html = '<button class="pg-btn" ' + (state.page === 1 ? "disabled" : "") + ' onclick="gotoPage(' + (state.page - 1) + ')"><i class="ti ti-chevron-left"></i></button>';
+      for (let i = 1; i <= totalPages; i++) {
+        html += '<button class="pg-btn ' + (i === state.page ? "active" : "") + '" onclick="gotoPage(' + i + ')">' + i + '</button>';
+      }
+      html += '<button class="pg-btn" ' + (state.page === totalPages ? "disabled" : "") + ' onclick="gotoPage(' + (state.page + 1) + ')"><i class="ti ti-chevron-right"></i></button>';
+      wrap.innerHTML = html;
+    }
+    function gotoPage(n) { state.page = n; applyFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    function findProvider(id) {
+      for (let i = 0; i < providers.length; i++) { if (providers[i].id === id) return providers[i]; }
+      return null;
+    }
+
+    function quickWhatsApp(id) {
+      let p = findProvider(id);
+      if (!p) return;
+      let msg = encodeURIComponent("Hi " + p.name + ", I found your profile on ProxiiPro and I would like to enquire about your services.");
+      window.open("https://wa.me/" + p.phone + "?text=" + msg, "_blank");
+    }
+
+    function renderFeatured() {
+      let top = providers.slice().sort(function(a, b) { return b.rating - a.rating; }).slice(0, 3);
+      let html = "";
+      for (let i = 0; i < top.length; i++) {
+        let p = top[i];
+        html += '<div class="pcard" onclick="goToProfile(' + p.id + ')">';
+        html += '<div class="pcard-img"><div class="pcard-img-bg" style="background-image:url(&quot;' + p.img + '&quot;);"></div><span class="pcard-category">' + p.category + '</span></div>';
+        html += '<div class="pcard-body"><div class="pcard-top"><div class="avatar" style="background:' + p.avatarBg + ';color:' + p.avatarColor + ';">' + p.initials + '</div><div class="pcard-meta"><h4>' + p.name + (p.verified ? ' <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:10px;"></i> Verified</span>' : '') + '</h4><p><i class="ti ti-map-pin" style="font-size:11px;"></i> ' + p.location + '</p></div></div>';
+        html += '<div class="pcard-rating"><i class="ti ti-star-filled"></i><strong>' + p.rating.toFixed(1) + '</strong><span>(' + p.reviewsCount + ' reviews)</span></div>';
+        html += '<div class="pcard-tags">';
+        for (let t = 0; t < Math.min(3, p.tags.length); t++) html += '<span class="ptag">' + p.tags[t] + '</span>';
+        html += '</div>';
+        html += '<div class="pcard-foot"><p class="pcard-price">From <strong>N' + p.price.toLocaleString() + '</strong>/' + p.priceUnit.replace("per ", "") + '</p><button class="contact-btn" onclick="event.stopPropagation(); quickWhatsApp(' + p.id + ')"><i class="ti ti-message"></i> Contact</button></div>';
+        html += '</div></div>';
+      }
+      document.getElementById("featuredGrid").innerHTML = html;
+    }
+
+    function renderProfile(p) {
+      let badgesExtra = p.rating >= 4.8 ? '<span class="pbadge pbadge-green"><i class="ti ti-trophy"></i> Top Rated 2026</span>' : "";
+      let bioHtml = "";
+      for (let i = 0; i < p.bio.length; i++) bioHtml += "<p class=\"profile-bio\">" + p.bio[i] + "</p>";
+      let skillsHtml = "";
+      for (let s = 0; s < p.skills.length; s++) skillsHtml += '<span class="skill-tag">' + p.skills[s] + "</span>";
+      let pricingHtml = "";
+      for (let k = 0; k < p.pricing.length; k++) {
+        let pk = p.pricing[k];
+        let featsHtml = "";
+        for (let f = 0; f < pk.features.length; f++) featsHtml += '<li><i class="ti ti-check"></i>' + pk.features[f] + "</li>";
+        pricingHtml += '<div class="price-card ' + (pk.featured ? "featured" : "") + '">';
+        pricingHtml += '<p class="price-card-label">' + pk.label + '</p><p class="price-card-amount">N' + pk.amount.toLocaleString() + '</p><p class="price-card-unit">' + pk.unit + '</p>';
+        pricingHtml += '<ul class="price-card-features">' + featsHtml + '</ul>';
+        pricingHtml += '<button class="price-card-btn ' + (pk.featured ? "price-card-btn-green" : "price-card-btn-outline") + '" onclick="choosePackage(&quot;' + p.name + '&quot;, &quot;' + pk.label + '&quot;)">Choose ' + pk.label + '</button>';
+        pricingHtml += '</div>';
+      }
+      let reviewsHtml = "";
+      for (let r = 0; r < p.reviews.length; r++) {
+        let rv = p.reviews[r];
+        reviewsHtml += '<div class="review-card"><div class="review-top"><div class="reviewer"><div class="reviewer-av" style="background:' + rv.bg + ';color:' + rv.color + ';">' + rv.initials + '</div><div><p class="reviewer-name">' + rv.name + '</p><p class="reviewer-date">' + rv.date + '</p></div></div><div class="review-stars">' + starsHtml(rv.stars) + '</div></div>';
+        reviewsHtml += '<p class="review-text">' + rv.text + '</p>';
+        reviewsHtml += '<p class="review-service-tag"><i class="ti ti-bolt"></i> ' + rv.service + '</p></div>';
+      }
+      let serviceOptionsHtml = "";
+      for (let tg = 0; tg < p.tags.length; tg++) serviceOptionsHtml += "<option>" + p.tags[tg] + "</option>";
+      serviceOptionsHtml += "<option>Other</option>";
+
+     let phoneDisplay = "+" + p.phone.slice(0,3) + " " + p.phone.slice(3,6) + " " + p.phone.slice(6,9) + " " + p.phone.slice(9);
+
+      let html = "";
+      html += '<div class="profile-hero"><div class="profile-hero-bg" style="background-image:url(&quot;' + p.img + '&quot;);"></div><div class="profile-hero-overlay"></div>';
+      html += '<div class="profile-hero-content"><div class="profile-avatar-lg" style="background:' + p.avatarBg + ';color:' + p.avatarColor + ';">' + p.initials + '</div>';
+      html += '<div class="profile-hero-info"><h1>' + p.name + (p.verified ? ' <span class="verified-badge" style="font-size:12px;padding:4px 10px;"><i class="ti ti-shield-check"></i> Verified</span>' : '') + '</h1>';
+      html += '<p><i class="ti ti-briefcase"></i> ' + p.category + '  -  <i class="ti ti-map-pin"></i> ' + p.location + ', Lagos</p>';
+      html += '<div class="profile-hero-badges">' + badgesExtra + '<span class="pbadge pbadge-white"><i class="ti ti-clock"></i> Responds fast</span><span class="pbadge pbadge-white"><i class="ti ti-repeat"></i> ' + p.repeatClients + ' repeat clients</span></div></div>';
+      html += '<div class="profile-hero-rating"><strong>' + p.rating.toFixed(1) + '</strong><div class="stars">' + starsHtml(p.rating) + '</div><span>' + p.reviewsCount + ' reviews</span></div></div></div>';
+      html += '<div style="background:#0d0d0d;padding:16px 48px;"><div style="max-width:1100px;margin:0 auto;"><button class="back-btn" onclick="showPage(&quot;results&quot;)"><i class="ti ti-arrow-left"></i> Back to results</button></div></div>';
+      html += '<div class="profile-stats"><div class="profile-stats-inner">';
+      html += '<div class="pstat"><strong>' + p.jobsDone + '</strong><span>Jobs completed</span></div>';
+      html += '<div class="pstat"><strong>' + p.responseTime + '</strong><span>Response time</span></div>';
+      html += '<div class="pstat"><strong>' + p.experience + '</strong><span>Experience</span></div>';
+      html += '<div class="pstat"><strong>' + p.repeatClients + '</strong><span>Repeat clients</span></div>';
+      html += '<div class="pstat"><strong>' + p.location + '</strong><span>Service area</span></div>';
+      html += '</div></div>';
+      html += '<div style="background:#0a0a0a;"><div class="profile-body"><div class="profile-main">';
+      html += '<div class="profile-section"><h2><i class="ti ti-user"></i> About</h2>' + bioHtml + '<div class="profile-skills">' + skillsHtml + '</div></div>';
+      html += '<div class="profile-section"><h2><i class="ti ti-tag"></i> Pricing and Packages</h2><div class="pricing-grid">' + pricingHtml + '</div></div>';
+      html += '<div class="profile-section"><h2><i class="ti ti-star"></i> Reviews <span style="font-size:13px;color:rgba(255,255,255,0.35);font-weight:400;">(' + p.reviewsCount + ')</span></h2><div class="reviews-list">' + reviewsHtml + '</div></div>';
+      html += '</div>';
+      html += '<div class="profile-sidebar"><div class="contact-card"><h3>Get in touch</h3><p>Send an enquiry or reach out directly</p>';
+      html += '<div class="contact-field"><label>Your name</label><input type="text" id="enquiryName" placeholder="e.g. Amaka Johnson" /></div>';
+      html += '<div class="contact-field"><label>Service needed</label><select id="enquiryService">' + serviceOptionsHtml + '</select></div>';
+      html += '<div class="contact-field"><label>Message</label><textarea rows="3" id="enquiryMessage" placeholder="Describe your job briefly..."></textarea></div>';
+      html += '<div class="field-error" id="enquiryError">Please enter your name and a short message.</div>';
+      html += '<button class="btn-whatsapp" onclick="whatsAppEnquiry(' + p.id + ')"><i class="ti ti-brand-whatsapp" style="font-size:18px;"></i> Message on WhatsApp</button>';
+      html += '<button class="btn-enquire" onclick="sendEnquiry(' + p.id + ')"><i class="ti ti-send"></i> Send Enquiry</button>';
+      html += '<div class="contact-success" id="enquirySuccess"><i class="ti ti-circle-check"></i> Enquiry sent! ' + p.name.split(" ")[0] + ' usually replies in ' + p.responseTime + '.</div>';
+      html += '<div class="contact-divider"><span>or call directly</span></div>';
+      html += '<div class="contact-phone"><i class="ti ti-phone"></i><div><span>Phone number</span><strong>' + phoneDisplay + '</strong></div></div>';
+      html += '</div></div>';
+      html += '</div></div>';
+
+      document.getElementById("profileContent").innerHTML = html;
+    }
+
+    function choosePackage(providerName, packageLabel) {
+      showToast('"' + packageLabel + '" selected for ' + providerName + '. Fill in the contact form to confirm your enquiry.');
+    }
+
+    function whatsAppEnquiry(id) {
+      let p = findProvider(id);
+      let name = document.getElementById("enquiryName").value.trim();
+      let service = document.getElementById("enquiryService").value;
+      let message = document.getElementById("enquiryMessage").value.trim();
+      let text = encodeURIComponent("Hi " + p.name + ", I am " + (name || "a ProxiiPro user") + ". I need help with: " + service + ". " + message);
+      window.open("https://wa.me/" + p.phone + "?text=" + text, "_blank");
+    }
+
+    function sendEnquiry(id) {
+      let p = findProvider(id);
+      let name = document.getElementById("enquiryName").value.trim();
+      let message = document.getElementById("enquiryMessage").value.trim();
+      let service = document.getElementById("enquiryService").value;
+      let errorBox = document.getElementById("enquiryError");
+      let successBox = document.getElementById("enquirySuccess");
+      if (!name || !message) { errorBox.classList.add("show"); successBox.classList.remove("show"); return; }
+      errorBox.classList.remove("show");
+
+      let session = getSession();
+      let enquiry = {
+        providerId: id, providerName: p.name, name: name, service: service, message: message,
+        userEmail: session ? session.email : null, date: new Date().toISOString()
+      };
+      let all = JSON.parse(localStorage.getItem("proxiipro_enquiries") || "[]");
+      all.push(enquiry);
+      localStorage.setItem("proxiipro_enquiries", JSON.stringify(all));
+
+      successBox.classList.add("show");
+      document.getElementById("enquiryMessage").value = "";
+      showToast("Enquiry sent to " + p.name + "!");
+    }
+
+    function getUsers() { return JSON.parse(localStorage.getItem("proxiipro_users") || "{}"); }
+    function saveUsers(users) { localStorage.setItem("proxiipro_users", JSON.stringify(users)); }
+    function getSession() {
+      let email = localStorage.getItem("proxiipro_session");
+      if (!email) return null;
+      let users = getUsers();
+      return users[email] ? { email: email, name: users[email].name } : null;
+    }
+
+    function openAuthModal(tab) {
+      document.getElementById("authModal").classList.add("open");
+      switchAuthTab(tab);
+    }
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+      document.getElementById("signinError").classList.remove("show");
+      document.getElementById("signupError").classList.remove("show");
+    }
+    function switchAuthTab(tab) {
+      document.getElementById("tabSignin").classList.toggle("active", tab === "signin");
+      document.getElementById("tabSignup").classList.toggle("active", tab === "signup");
+      document.getElementById("formSignin").classList.toggle("active", tab === "signin");
+      document.getElementById("formSignup").classList.toggle("active", tab === "signup");
+    }
+
+    function handleSignIn() {
+      let email = document.getElementById("signinEmail").value.trim().toLowerCase();
+      let password = document.getElementById("signinPassword").value;
+      let errorBox = document.getElementById("signinError");
+      let users = getUsers();
+      if (!email || !password) { errorBox.textContent = "Please enter your email and password."; errorBox.classList.add("show"); return; }
+      if (!users[email] || users[email].password !== password) { errorBox.textContent = "Incorrect email or password."; errorBox.classList.add("show"); return; }
+      errorBox.classList.remove("show");
+      localStorage.setItem("proxiipro_session", email);
+      closeAuthModal();
+      updateAuthUI();
+      showToast("Welcome back, " + users[email].name.split(" ")[0] + "!");
+    }
+
+    function handleSignUp() {
+      let name = document.getElementById("signupName").value.trim();
+      let email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      let password = document.getElementById("signupPassword").value;
+      let errorBox = document.getElementById("signupError");
+      if (!name || !email || !password) { errorBox.textContent = "Please fill in all fields."; errorBox.classList.add("show"); return; }
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) { errorBox.textContent = "Please enter a valid email address."; errorBox.classList.add("show"); return; }
+      if (password.length < 6) { errorBox.textContent = "Password must be at least 6 characters."; errorBox.classList.add("show"); return; }
+      let users = getUsers();
+      if (users[email]) { errorBox.textContent = "An account with this email already exists. Try signing in."; errorBox.classList.add("show"); return; }
+      errorBox.classList.remove("show");
+      users[email] = { name: name, email: email, password: password };
+      saveUsers(users);
+      localStorage.setItem("proxiipro_session", email);
+      closeAuthModal();
+      updateAuthUI();
+      showToast("Account created, welcome, " + name.split(" ")[0] + "!");
+    }
+
+    function signOut() {
+      localStorage.removeItem("proxiipro_session");
+      updateAuthUI();
+      showToast("Signed out.");
+    }
+
+    function getInitials(name) {
+      let parts = name.split(" ").filter(function(w) { return w.length > 0; }).slice(0, 2);
+      let out = "";
+      for (let i = 0; i < parts.length; i++) out += parts[i][0].toUpperCase();
+      return out;
+    }
+
+    function updateAuthUI() {
+      let session = getSession();
+      let navRight = document.getElementById("navRight");
+      let mobileBtns = document.getElementById("mobileMenuBtns");
+      if (session) {
+        let firstName = session.name.split(" ")[0];
+        navRight.innerHTML = '<div class="user-chip"><div class="user-chip-avatar">' + getInitials(session.name) + '</div><span class="user-chip-name">' + firstName + '</span></div><button class="btn-ghost" onclick="signOut()">Sign out</button>';
+        mobileBtns.innerHTML = '<button class="btn-ghost" style="flex:1;" disabled>Hi, ' + firstName + '</button><button class="btn-green" style="flex:1;" onclick="signOut(); toggleMenu();">Sign out</button>';
+      } else {
+        navRight.innerHTML = '<button class="btn-ghost" onclick="openAuthModal(&quot;signin&quot;)">Sign in</button><button class="btn-green" onclick="openAuthModal(&quot;signup&quot;)">Join free</button>';
+        mobileBtns.innerHTML = '<button class="btn-ghost" style="flex:1;" onclick="openAuthModal(&quot;signin&quot;); toggleMenu()">Sign in</button><button class="btn-green" style="flex:1;" onclick="openAuthModal(&quot;signup&quot;); toggleMenu()">Join free</button>';
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove("show"); }, 3200);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      renderFeatured();
+      syncFilterUI();
+      applyFilters();
+      updateAuthUI();
+      document.getElementById("authModal").addEventListener("click", function(e) { if (e.target.id === "authModal") closeAuthModal(); });
+    });
   </script>
 
 </body>
