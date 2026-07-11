@@ -4,7 +4,7 @@ A local services marketplace — find and contact verified electricians, plumber
 
 ## Live Demo
 
-https://your-live-link-goes-here
+https://iammelodydev.github.io/Proxi_pro/
 
 ## Folder Structure
 
